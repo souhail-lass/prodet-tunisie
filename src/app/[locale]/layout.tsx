@@ -100,6 +100,9 @@ export const viewport: Viewport = {
   themeColor: '#08233f',
   width: 'device-width',
   initialScale: 1,
+  // Lets the fixed bottom bars reach the screen edge on iOS; they pad
+  // themselves with env(safe-area-inset-bottom).
+  viewportFit: 'cover',
 };
 
 export default async function LocaleLayout({

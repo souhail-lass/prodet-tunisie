@@ -122,7 +122,7 @@ export function MobileNavProvider({ children }: { children: ReactNode }) {
   return (
     <MobileNavContext.Provider value={value}>
       {children}
-      <MobileTabBar sheet={sheet} pathname={pathname} />
+      <MobileTabBar sheet={sheet} pathname={pathname} onClose={close} />
       {sheet === 'catalogue' ? (
         <CatalogueSheet
           query={query}
@@ -137,7 +137,15 @@ export function MobileNavProvider({ children }: { children: ReactNode }) {
   );
 }
 
-function MobileTabBar({ sheet, pathname }: { sheet: Sheet; pathname: string }) {
+function MobileTabBar({
+  sheet,
+  pathname,
+  onClose,
+}: {
+  sheet: Sheet;
+  pathname: string;
+  onClose: () => void;
+}) {
   const t = useTranslations('header.tabs');
   const { totalProducts } = useQuoteSelection();
   const { open: openQuote } = useQuoteDrawer();
@@ -151,15 +159,16 @@ function MobileTabBar({ sheet, pathname }: { sheet: Sheet; pathname: string }) {
 
   return (
     <nav className="mdock" aria-label={t('label')}>
-      <Link href="/" className={cn('mdock__item', isHome && 'is-active')}>
+      <Link href="/" className={cn('mdock__item', isHome && 'is-active')} onClick={onClose}>
         <Home size={21} aria-hidden />
         <span>{t('home')}</span>
       </Link>
       <button
         type="button"
         className={cn('mdock__item', isCatalogue && 'is-active')}
-        onClick={() => openCatalogue()}
+        onClick={() => (sheet === 'catalogue' ? onClose() : openCatalogue())}
         aria-haspopup="dialog"
+        aria-expanded={sheet === 'catalogue'}
       >
         <LayoutGrid size={21} aria-hidden />
         <span>{t('catalogue')}</span>
@@ -167,7 +176,10 @@ function MobileTabBar({ sheet, pathname }: { sheet: Sheet; pathname: string }) {
       <button
         type="button"
         className="mdock__item mdock__item--quote"
-        onClick={openQuote}
+        onClick={() => {
+          onClose();
+          openQuote();
+        }}
         aria-label={totalProducts > 0 ? t('quoteCount', { count: totalProducts }) : t('quote')}
       >
         <span className="mdock__quote-icon">
@@ -189,7 +201,11 @@ function MobileTabBar({ sheet, pathname }: { sheet: Sheet; pathname: string }) {
         <Phone size={21} aria-hidden />
         <span>{t('contact')}</span>
       </button>
-      <Link href="/espace-client" className={cn('mdock__item', isAccount && 'is-active')}>
+      <Link
+        href="/espace-client"
+        className={cn('mdock__item', isAccount && 'is-active')}
+        onClick={onClose}
+      >
         <UserRound size={21} aria-hidden />
         <span className="mdock__label--long">{t('account')}</span>
         <span className="mdock__label--short">{t('accountShort')}</span>
