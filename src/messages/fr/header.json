@@ -1,5 +1,42 @@
 {
   "skipToContent": "Aller au contenu principal",
   "primaryNavLabel": "Navigation principale",
-  "languageMenuLabel": "Choisir la langue"
+  "languageMenuLabel": "Choisir la langue",
+  "menu": {
+    "contactTitle": "Une question ?",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp"
+  },
+  "tabs": {
+    "label": "Navigation rapide",
+    "home": "Accueil",
+    "catalogue": "Catalogue",
+    "quote": "Devis",
+    "quoteCount": "Devis, {count, plural, one {# produit} other {# produits}}",
+    "contact": "Contact",
+    "account": "Espace client",
+    "accountShort": "Mon espace"
+  },
+  "catalogueSheet": {
+    "title": "Catalogue",
+    "close": "Fermer le catalogue",
+    "placeholder": "Rechercher un produit",
+    "all": "Tous les produits",
+    "allCount": "{count} références",
+    "browse": "Parcourir par famille",
+    "seeFamille": "Voir toute la famille",
+    "help": "Besoin d’aide pour choisir ?",
+    "helpCta": "Nous contacter"
+  },
+  "contactSheet": {
+    "title": "Nous contacter",
+    "close": "Fermer",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "directions": "Itinéraire",
+    "write": "Écrire un message",
+    "about": "À propos de : {product}",
+    "whatsappText": "Bonjour, j'ai une question sur le produit {product}."
+  }
 }

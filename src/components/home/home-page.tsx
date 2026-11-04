@@ -1,12 +1,33 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, FileText, Factory, Shield, Truck, ChevronRight, Sparkles } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useRouter as useNextRouter } from 'next/navigation';
+import {
+  ArrowRight,
+  FileText,
+  Factory,
+  Shield,
+  Truck,
+  ChevronRight,
+  Search,
+  Sparkles,
+} from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/routing';
 import { Button } from '@/components/ds';
+import {
+  CATALOGUE_PATH,
+  SEARCH_PATH,
+  TOUS_LES_PRODUITS,
+  catalogueSearchPath,
+} from '@/data/familles';
 import { ProductMarquee } from '@/components/home/product-marquee';
 import { ClientWall } from '@/components/home/client-wall';
+import { ProductRail } from '@/components/home/home-rails';
+import { HomeAccount, HomeFindUs, HomeSteps } from '@/components/home/home-hub';
+import { SearchTrigger } from '@/components/site/mobile-nav';
+import { ChipRail } from '@/components/catalogue/chip-rail';
 import { useQuoteDrawer } from '@/components/site/quote-drawer';
 import type { Product } from '@/types/product';
 import type { SectorId } from '@/types/sector';
@@ -21,6 +42,40 @@ const TRUST = [
   { key: 'advice', icon: Shield },
   { key: 'quote', icon: FileText },
 ] as const;
+
+const HERO_STATS = ['metaReferences', 'metaServices', 'metaExperience'] as const;
+
+function HeroSearch({ label, placeholder }: { label: string; placeholder: string }) {
+  const locale = useLocale();
+  const router = useNextRouter();
+  const [query, setQuery] = useState('');
+  const action = `/${locale}${SEARCH_PATH}`;
+
+  return (
+    <form
+      className="hero__search"
+      role="search"
+      action={action}
+      onSubmit={(event) => {
+        event.preventDefault();
+        router.push(`/${locale}${catalogueSearchPath(query)}`);
+      }}
+    >
+      <Search size={18} className="hero__search-icon" aria-hidden />
+      <input
+        type="search"
+        name="q"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        maxLength={80}
+        enterKeyHint="search"
+        autoComplete="off"
+        aria-label={label}
+        placeholder={placeholder}
+      />
+    </form>
+  );
+}
 
 export function HomePage({
   showcase,
@@ -55,27 +110,18 @@ export function HomePage({
               >
                 {t('hero.ctaQuote')}
               </Button>
-              <Button
-                variant="dark"
-                size="xl"
-                onClick={() => router.push('/produits/produits-nettoyage')}
-              >
-                {t('hero.ctaCatalogue')}
-              </Button>
+              <p className="hero__note">{t('hero.ctaNote')}</p>
             </div>
-            <div className="hero__meta">
-              <span>
-                <b>160+</b> {t('hero.metaReferences')}
-              </span>
-              <span className="hero__dot" />
-              <span>
-                <b>4</b> {t('hero.metaServices')}
-              </span>
-              <span className="hero__dot" />
-              <span>
-                <b>20</b> {t('hero.metaExperience')}
-              </span>
-            </div>
+            <HeroSearch label={t('hero.searchLabel')} placeholder={t('hero.searchPlaceholder')} />
+            <SearchTrigger tone="dark" className="hero__trigger" />
+            <dl className="hero__stats">
+              {HERO_STATS.map((key) => (
+                <div className="hero__stat" key={key}>
+                  <dt>{t(`hero.${key}`)}</dt>
+                  <dd>{t(`hero.${key}Value`)}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="hero__visual">
             <div className="hero__shot">
@@ -86,7 +132,6 @@ export function HomePage({
                 fill
                 priority
                 sizes="(max-width: 1080px) 92vw, 520px"
-                style={{ objectFit: 'cover', objectPosition: 'center' }}
               />
             </div>
           </div>
@@ -149,6 +194,19 @@ export function HomePage({
             </Link>
           ))}
         </div>
+        <Link href={`/produits/${TOUS_LES_PRODUITS}`} className="home-familles__all">
+          {t('hub.catalogueAll')} <ArrowRight size={16} aria-hidden />
+        </Link>
+        <div className="home-familles__sectors">
+          <span className="home-familles__sectors-label">{t('hub.bySector')}</span>
+          <ChipRail label={t('hub.bySector')}>
+            {sectors.map((sector) => (
+              <Link key={sector.id} href={`/secteurs/${sector.id}`} className="chip">
+                {sector.label}
+              </Link>
+            ))}
+          </ChipRail>
+        </div>
       </section>
 
       <section className="home-band home-band--white">
@@ -185,7 +243,7 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="section-wrap">
+      <section className="section-wrap home-featured">
         <div className="section-head section-head--row">
           <div>
             <span className="eyebrow">{t('featured.eyebrow')}</span>
@@ -198,9 +256,17 @@ export function HomePage({
           >
             {t('featured.cta')}
           </Button>
+          <Link href={CATALOGUE_PATH} className="home-featured__all">
+            {t('featured.ctaShort')} <ArrowRight size={15} aria-hidden />
+          </Link>
         </div>
         <ProductMarquee products={showcase} />
+        <ProductRail products={showcase} />
       </section>
+
+      <HomeSteps />
+      <HomeAccount />
+      <HomeFindUs />
 
       <section className="section-wrap clients">
         <div className="clients__head">

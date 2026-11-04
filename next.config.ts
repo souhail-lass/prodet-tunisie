@@ -12,9 +12,11 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 //   the React refresh runtime works. In production we lock down script-src.
 const isProd = process.env.NODE_ENV === 'production';
 
+// Outside Vercel, @vercel/analytics loads its debug script from this host
+// instead of the same-origin /_vercel/insights path.
 const scriptSrc = isProd
   ? ["'self'", "'unsafe-inline'"]
-  : ["'self'", "'unsafe-inline'", "'unsafe-eval'"];
+  : ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'https://va.vercel-scripts.com'];
 
 const supabaseUrl = process.env.SUPABASE_URL?.trim();
 const connectSrc = ["'self'", 'https://api.resend.com'];

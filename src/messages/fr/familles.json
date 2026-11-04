@@ -8,7 +8,8 @@
     "title": "Parcourir par famille"
   },
   "sidebar": {
-    "title": "Catégories"
+    "title": "Catégories",
+    "all": "Tout"
   },
   "page": {
     "eyebrow": "Famille",

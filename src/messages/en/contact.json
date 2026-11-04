@@ -62,6 +62,12 @@
     "body": "Thank you. Our team will get back to you within 24 working hours.",
     "again": "Send another message"
   },
+  "quick": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "directions": "Directions"
+  },
   "info": {
     "address": "Address",
     "phone": "Phone",

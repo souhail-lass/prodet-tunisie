@@ -40,7 +40,7 @@ export function ProductQuoteBox({ product, locale }: ProductQuoteBoxProps) {
             addProduct(toQuoteSelectionProduct(product), quantity);
             openQuoteDrawer();
           }}
-          className="bg-prodet-blue hover:bg-prodet-blue-hover inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-sm px-5 font-semibold text-[var(--type-small)] text-white transition-colors"
+          className="bg-prodet-blue hover:bg-prodet-blue-hover inline-flex h-11 items-center justify-center gap-2 rounded-sm px-5 font-semibold text-[var(--type-small)] text-white transition-colors sm:h-10 sm:flex-1"
         >
           <ClipboardPlus className="h-4 w-4" aria-hidden />
           {isEnglish ? 'Quote' : 'Devis'}
@@ -49,7 +49,7 @@ export function ProductQuoteBox({ product, locale }: ProductQuoteBoxProps) {
 
       <Link
         href="/contact"
-        className="text-prodet-blue hover:text-prodet-blue-hover mt-3 inline-flex items-center gap-2 text-[12px] font-semibold transition-colors"
+        className="text-prodet-blue hover:text-prodet-blue-hover mt-1 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold transition-colors sm:mt-3 sm:min-h-0 sm:text-[12px]"
       >
         <MessageCircle className="h-4 w-4" aria-hidden />
         {isEnglish ? 'Contact Prodet' : 'Contacter Prodet'}

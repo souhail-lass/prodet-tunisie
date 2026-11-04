@@ -20,6 +20,12 @@
     "emptySearchBody": "No results for “{query}”. Try a product code, name or sector."
   },
   "detail": {
+    "buyBar": {
+      "add": "Add to quote",
+      "view": "View quote",
+      "label": "Add this product to your quote",
+      "contact": "A question about this product? Contact us"
+    },
     "descriptionTitle": "Description",
     "specsTitle": "Specifications",
     "useTitle": "How to use",

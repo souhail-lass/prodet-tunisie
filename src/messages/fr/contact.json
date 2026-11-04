@@ -62,6 +62,12 @@
     "body": "Merci. Notre équipe revient vers vous sous 24 heures ouvrées.",
     "again": "Envoyer un autre message"
   },
+  "quick": {
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "directions": "Itinéraire"
+  },
   "info": {
     "address": "Adresse",
     "phone": "Téléphone",

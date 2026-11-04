@@ -1,18 +1,25 @@
 {
   "hero": {
-    "eyebrow": "Fabriqué en Tunisie",
-    "title": "Tout ce que votre établissement consomme pour rester propre — chez un seul fournisseur.",
+    "eyebrow": "Fabricant et distributeur · Tunis",
+    "title": "Produits d’entretien pro, fabriqués en Tunisie.",
     "subtitle": "Détergents, désinfectants et accessoires pour hôtels, restaurants, sociétés de nettoyage, grossistes et institutions. Livraison Grand Tunis.",
     "primaryCta": "Devis",
     "secondaryCta": "Voir le catalogue",
-    "sub": "Nous fabriquons nos détergents et désinfectants dans notre usine en Tunisie. Et nous fournissons tout le reste : sacs, serpillères, gants, papier, distributeurs. Un seul bon de commande, une seule livraison, une seule facture.",
+    "sub": "Nos détergents, plus tout le reste : sacs, gants, papier. Un seul fournisseur.",
     "ctaQuote": "Demander un devis",
-    "ctaCatalogue": "Voir le catalogue",
+    "ctaNote": "Réponse sous 24h ouvrées",
+    "searchLabel": "Rechercher un produit",
+    "searchPlaceholder": "Rechercher : javel, sacs, gants…",
+    "metaReferencesValue": "160+",
     "metaReferences": "références",
+    "metaServicesValue": "4",
     "metaServices": "services dédiés",
-    "metaExperience": "ans d’expérience",
+    "metaExperienceValue": "20 ans",
+    "metaExperience": "d’expérience",
     "madeBadge": "Fabriqué par Prodet",
-    "madeAlt": "Gamme Prodet : Pro Vitre, Profour, Prokill et DeoFresh"
+    "madeAlt": "Gamme Prodet : Pro Vitre, Profour, Prokill et DeoFresh",
+    "railLabel": "Nos gammes de produits",
+    "railAll": "Tout le catalogue"
   },
   "sectors": {
     "title": "Pensé pour vos métiers",
@@ -54,7 +61,9 @@
   "featured": {
     "eyebrow": "Catalogue",
     "title": "Produits les plus demandés",
-    "cta": "Tout le catalogue"
+    "cta": "Tout le catalogue",
+    "add": "Ajouter",
+    "ctaShort": "Tout voir"
   },
   "cta": {
     "title": "Un besoin régulier pour votre établissement ?",
@@ -66,5 +75,42 @@
     "eyebrow": "Références",
     "title": "Ils nous font confiance",
     "ariaLabel": "Ils nous font confiance"
+  },
+  "hub": {
+    "catalogueAll": "Voir tous les produits",
+    "bySector": "Par métier",
+    "steps": {
+      "title": "Votre devis en 3 étapes",
+      "pick": {
+        "title": "Choisissez vos produits",
+        "body": "Depuis le catalogue ou la recherche, touchez « Ajouter »."
+      },
+      "send": {
+        "title": "Envoyez votre liste",
+        "body": "Indiquez vos quantités et vos coordonnées."
+      },
+      "receive": {
+        "title": "Recevez votre devis",
+        "body": "Réponse de notre équipe sous 24h ouvrées."
+      },
+      "cta": "Commencer mon devis"
+    },
+    "account": {
+      "eyebrow": "Espace client",
+      "title": "Déjà client Prodet ?",
+      "perks": {
+        "habituals": "Recommandez vos produits habituels",
+        "tracking": "Suivez vos demandes en cours",
+        "documents": "Retrouvez vos documents en ligne"
+      },
+      "login": "Se connecter",
+      "request": "Demander un accès"
+    },
+    "findUs": {
+      "title": "Nous trouver",
+      "mapLabel": "Carte : Prodet à L’Aouina, Tunis",
+      "directions": "Itinéraire",
+      "call": "Appeler"
+    }
   }
 }

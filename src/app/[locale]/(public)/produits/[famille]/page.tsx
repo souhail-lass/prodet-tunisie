@@ -19,6 +19,7 @@ import {
 } from '@/features/catalogue/queries';
 import { CategorySidebar } from '@/components/catalogue/category-sidebar';
 import { ProductQuickSearch } from '@/components/catalogue/product-quick-search';
+import { SearchTrigger } from '@/components/site/mobile-nav';
 import { ProductGrid } from '@/components/catalogue/product-grid';
 import { OpenQuoteButton } from '@/components/site/open-quote-button';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -128,6 +129,7 @@ export default async function FamillePage({
             ) : null}
             <div className="famille-hero__search">
               <ProductQuickSearch products={searchCards} />
+              <SearchTrigger />
             </div>
           </div>
           <div className="famille-hero__media">

@@ -1,5 +1,42 @@
 {
   "skipToContent": "Skip to main content",
   "primaryNavLabel": "Primary navigation",
-  "languageMenuLabel": "Choose language"
+  "languageMenuLabel": "Choose language",
+  "menu": {
+    "contactTitle": "A question?",
+    "call": "Call",
+    "whatsapp": "WhatsApp"
+  },
+  "tabs": {
+    "label": "Quick navigation",
+    "home": "Home",
+    "catalogue": "Catalogue",
+    "quote": "Quote",
+    "quoteCount": "Quote, {count, plural, one {# product} other {# products}}",
+    "contact": "Contact",
+    "account": "Client area",
+    "accountShort": "Account"
+  },
+  "catalogueSheet": {
+    "title": "Catalogue",
+    "close": "Close the catalogue",
+    "placeholder": "Search a product",
+    "all": "All products",
+    "allCount": "{count} products",
+    "browse": "Browse by family",
+    "seeFamille": "See the whole family",
+    "help": "Need help choosing?",
+    "helpCta": "Contact us"
+  },
+  "contactSheet": {
+    "title": "Contact us",
+    "close": "Close",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "directions": "Directions",
+    "write": "Write a message",
+    "about": "About: {product}",
+    "whatsappText": "Hello, I have a question about {product}."
+  }
 }

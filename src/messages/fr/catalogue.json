@@ -20,6 +20,12 @@
     "emptySearchBody": "Aucun résultat pour « {query} ». Essayez un code produit, un nom ou un secteur."
   },
   "detail": {
+    "buyBar": {
+      "add": "Ajouter au devis",
+      "view": "Voir le devis",
+      "label": "Ajouter ce produit au devis",
+      "contact": "Une question sur ce produit ? Nous contacter"
+    },
     "descriptionTitle": "Description",
     "specsTitle": "Caractéristiques",
     "useTitle": "Conseils d'utilisation",

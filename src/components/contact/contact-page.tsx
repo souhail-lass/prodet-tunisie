@@ -79,6 +79,34 @@ export function ContactPage() {
           <span className="eyebrow eyebrow--ondark">{t('hero.eyebrow')}</span>
           <h1 className="contact__title">{t('hero.title')}</h1>
           <p className="contact__lead">{t('hero.lead')}</p>
+          <div className="contact__quick">
+            <a href={companyInfo.phoneHref} className="contact__quick-btn">
+              <Phone size={19} aria-hidden />
+              <span>{t('quick.call')}</span>
+            </a>
+            <a
+              href={companyInfo.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact__quick-btn contact__quick-btn--wa"
+            >
+              <WhatsappIcon size={19} />
+              <span>{t('quick.whatsapp')}</span>
+            </a>
+            <a href={companyInfo.emailHref} className="contact__quick-btn">
+              <Mail size={19} aria-hidden />
+              <span>{t('quick.email')}</span>
+            </a>
+            <a
+              href={companyInfo.mapHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact__quick-btn"
+            >
+              <MapPin size={19} aria-hidden />
+              <span>{t('quick.directions')}</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -109,6 +137,7 @@ export function ContactPage() {
                   label={t('fields.company')}
                   placeholder={t('placeholders.company')}
                   required
+                  autoComplete="organization"
                   value={form.company}
                   onChange={(e) => update('company', e.target.value)}
                 />
@@ -116,6 +145,7 @@ export function ContactPage() {
                   label={t('fields.name')}
                   placeholder={t('placeholders.name')}
                   required
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => update('name', e.target.value)}
                 />
@@ -125,12 +155,17 @@ export function ContactPage() {
                   icon={<Mail size={17} />}
                   placeholder={t('placeholders.email')}
                   required
+                  autoComplete="email"
+                  inputMode="email"
                   value={form.email}
                   onChange={(e) => update('email', e.target.value)}
                 />
                 <Input
                   label={t('fields.phone')}
+                  type="tel"
                   icon={<Phone size={17} />}
+                  autoComplete="tel"
+                  inputMode="tel"
                   placeholder={t('placeholders.phone')}
                   value={form.phone}
                   onChange={(e) => update('phone', e.target.value)}
@@ -208,7 +243,7 @@ export function ContactPage() {
             </span>
             <div>
               <strong>{t('info.phone')}</strong>
-              <span>{companyInfo.phoneDisplay}</span>
+              <a href={companyInfo.phoneHref}>{companyInfo.phoneDisplay}</a>
             </div>
           </div>
           <div className="contact__info-item">
@@ -228,7 +263,7 @@ export function ContactPage() {
             </span>
             <div>
               <strong>{t('info.email')}</strong>
-              <span>{companyInfo.email}</span>
+              <a href={companyInfo.emailHref}>{companyInfo.email}</a>
             </div>
           </div>
           <div className="contact__info-item">

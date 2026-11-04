@@ -8,7 +8,8 @@
     "title": "Browse by family"
   },
   "sidebar": {
-    "title": "Categories"
+    "title": "Categories",
+    "all": "All"
   },
   "page": {
     "eyebrow": "Family",

@@ -24,11 +24,11 @@ export function QuoteQuantityControl({
 
   if (quantity <= 0) {
     return (
-      <div className={cn('h-8 overflow-hidden', className)}>
+      <div className={cn('h-11 overflow-hidden md:h-8', className)}>
         <button
           type="button"
           onClick={() => setProductQuantity(quoteProduct, 1)}
-          className="border-prodet-blue text-prodet-blue hover:bg-prodet-blue flex h-8 w-full items-center justify-center gap-1 rounded-sm border bg-transparent px-2 text-center text-[11px] leading-none font-medium whitespace-nowrap transition-colors duration-150 hover:text-white"
+          className="border-prodet-blue text-prodet-blue hover:bg-prodet-blue flex h-11 w-full items-center justify-center gap-1 rounded-sm border bg-transparent px-2 text-center text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-150 hover:text-white md:h-8 md:text-[11px]"
         >
           + Ajouter au devis
         </button>
@@ -50,12 +50,12 @@ export function QuoteQuantityControl({
   const showTrash = quantity === 1;
 
   return (
-    <div className={cn('flex h-8 w-full overflow-hidden', className)}>
+    <div className={cn('flex h-11 w-full overflow-hidden md:h-8', className)}>
       <button
         type="button"
         onClick={() => setProductQuantity(quoteProduct, showTrash ? 0 : quantity - 1)}
         className={cn(
-          'flex h-8 w-7 shrink-0 items-center justify-center transition-colors duration-150',
+          'flex h-11 w-10 shrink-0 items-center justify-center transition-colors duration-150 md:h-8 md:w-7',
           showTrash
             ? 'rounded-l-sm border border-[var(--color-danger-bg)] bg-[var(--color-danger-bg)] text-[var(--color-danger)] hover:opacity-80'
             : 'bg-prodet-blue hover:bg-prodet-blue-hover rounded-l-sm text-white',
@@ -92,12 +92,12 @@ export function QuoteQuantityControl({
           }
         }}
         aria-label={`Quantité de ${product.name}`}
-        className="border-prodet-blue h-8 min-w-0 flex-1 border-x-0 border-y bg-white px-2 text-center font-semibold text-[var(--type-small)] outline-none"
+        className="border-prodet-blue h-11 min-w-0 flex-1 border-x-0 border-y bg-white px-2 text-center font-semibold text-[var(--type-small)] outline-none md:h-8"
       />
       <button
         type="button"
         onClick={() => setProductQuantity(quoteProduct, quantity + 1)}
-        className="bg-prodet-blue hover:bg-prodet-blue-hover flex h-8 w-7 shrink-0 items-center justify-center rounded-r-sm text-[16px] leading-none font-normal text-white transition-colors duration-150"
+        className="bg-prodet-blue hover:bg-prodet-blue-hover flex h-11 w-10 shrink-0 items-center justify-center rounded-r-sm text-[16px] leading-none font-normal text-white transition-colors duration-150 md:h-8 md:w-7"
         aria-label={`Ajouter ${product.name} au devis`}
       >
         +

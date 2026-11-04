@@ -93,7 +93,7 @@ export function ProductHeroV2({ product, locale, useCaseLabel }: ProductHeroV2Pr
       <div className="pb-8 lg:pt-3">
         <ProductBreadcrumb locale={locale} productName={product.name} />
 
-        <div className="mt-9">
+        <div className="mt-2 md:mt-9">
           <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] md:text-[34px]">
             {product.name}
           </h1>
@@ -187,7 +187,7 @@ export function ProductHeroV2({ product, locale, useCaseLabel }: ProductHeroV2Pr
                 <a
                   href={product.technicalSheetUrl}
                   download
-                  className="text-prodet-green text-[13px] font-semibold underline-offset-4 hover:underline"
+                  className="text-prodet-green inline-flex min-h-11 items-center text-[13px] font-semibold underline-offset-4 hover:underline md:min-h-0"
                 >
                   {isEnglish ? 'Download technical sheet' : 'Télécharger la fiche technique'}
                 </a>
@@ -202,7 +202,7 @@ export function ProductHeroV2({ product, locale, useCaseLabel }: ProductHeroV2Pr
                 <a
                   href={product.safetySheetUrl}
                   download
-                  className="text-prodet-green text-[13px] font-semibold underline-offset-4 hover:underline"
+                  className="text-prodet-green inline-flex min-h-11 items-center text-[13px] font-semibold underline-offset-4 hover:underline md:min-h-0"
                 >
                   {isEnglish
                     ? 'Download safety data sheet (SDS)'
@@ -219,7 +219,7 @@ export function ProductHeroV2({ product, locale, useCaseLabel }: ProductHeroV2Pr
           </ProductAccordion>
         </div>
 
-        <div className="mt-6">
+        <div className="pdp-quote-box mt-6">
           <ProductQuoteBox product={product} locale={locale} />
         </div>
       </div>

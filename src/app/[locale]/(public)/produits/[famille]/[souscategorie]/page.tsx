@@ -15,6 +15,7 @@ import {
 import { getCatalogueBySousCategorie, getCatalogueSearchCards } from '@/features/catalogue/queries';
 import { CategorySidebar } from '@/components/catalogue/category-sidebar';
 import { ProductQuickSearch } from '@/components/catalogue/product-quick-search';
+import { SearchTrigger } from '@/components/site/mobile-nav';
 import { ProductGrid } from '@/components/catalogue/product-grid';
 import { OpenQuoteButton } from '@/components/site/open-quote-button';
 import type { CatalogueCardProduct } from '@/types/product';
@@ -97,6 +98,7 @@ export default async function SousCategoriePage({
             </span>
             <div className="famille-hero__search">
               <ProductQuickSearch products={searchCards} />
+              <SearchTrigger />
             </div>
           </div>
           {sub ? (

@@ -32,6 +32,7 @@ import { Button } from '@/components/ui/button';
 import { ProductGrid } from '@/components/catalogue/product-grid';
 import { ProductDetailToolbar } from '@/components/product/ProductDetailToolbar';
 import { ProductHeroV2 } from '@/components/product/ProductHeroV2';
+import { ProductBuyBar } from '@/components/product/ProductBuyBar';
 import { OpenQuoteButton } from '@/components/site/open-quote-button';
 import { JsonLd } from '@/components/seo/json-ld';
 import { breadcrumbSchema, productSchema } from '@/lib/seo/structured-data';
@@ -483,6 +484,7 @@ function LegacyProductDetailPage({
             locale={locale}
             useCaseLabel={primaryUseCase?.label ?? 'Catalogue'}
           />
+          <ProductBuyBar product={product} />
 
           {related.length > 0 ? (
             <section className="pt-10">

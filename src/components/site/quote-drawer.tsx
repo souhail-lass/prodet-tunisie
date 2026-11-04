@@ -29,6 +29,8 @@ type QuoteDrawerContextValue = {
   open: () => void;
   close: () => void;
   isOpen: boolean;
+  /** Whole visible catalogue, loaded once by the public layout. */
+  products: CatalogueCardProduct[];
 };
 
 const QuoteDrawerContext = createContext<QuoteDrawerContextValue | null>(null);
@@ -56,8 +58,8 @@ export function QuoteDrawerProvider({
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);
   const value = useMemo<QuoteDrawerContextValue>(
-    () => ({ open, close, isOpen }),
-    [open, close, isOpen],
+    () => ({ open, close, isOpen, products }),
+    [open, close, isOpen, products],
   );
 
   return (
@@ -271,7 +273,7 @@ function QuoteDrawer({
                         </div>
                         <div className="qm__line-info">
                           <strong>{line.productName}</strong>
-                          <span>{line.format ?? '—'}</span>
+                          {line.format ? <span>{line.format}</span> : null}
                         </div>
                         <div className="qm__line-qty">
                           <QuantityControl
@@ -313,6 +315,7 @@ function QuoteDrawer({
                 label={t('fields.company')}
                 placeholder={t('placeholders.company')}
                 required
+                autoComplete="organization"
                 value={form.company}
                 onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
               />
@@ -321,11 +324,16 @@ function QuoteDrawer({
                 type="email"
                 placeholder={t('placeholders.email')}
                 required
+                autoComplete="email"
+                inputMode="email"
                 value={form.email}
                 onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
               />
               <Input
                 label={t('fields.phone')}
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
                 placeholder="71 000 000"
                 value={form.phone}
                 onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}

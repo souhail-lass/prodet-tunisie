@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from '@/i18n/routing';
@@ -27,6 +27,12 @@ export function ProductMarquee({ products }: { products: Product[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const resumeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Originals are served unoptimized from Supabase/R2 (see next.config images);
+  // a dropped or slow transfer must degrade to the monogram, not alt text.
+  const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
+  const markFailed = useCallback((src: string) => {
+    setFailed((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
+  }, []);
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -93,6 +99,7 @@ export function ProductMarquee({ products }: { products: Product[] }) {
         <div className="pmarquee__track">
           {loop.map((p, i) => {
             const dupe = i >= products.length;
+            const src = p.image && !failed.has(p.image) ? p.image : null;
             return (
               <Link
                 key={`${p.slug}-${i}`}
@@ -102,17 +109,18 @@ export function ProductMarquee({ products }: { products: Product[] }) {
                 tabIndex={dupe ? -1 : undefined}
               >
                 <div className="pmarquee__stage">
-                  {p.image ? (
+                  {src ? (
                     // Card content box is 204px (248 - 2x22 padding), 136px on
                     // mobile; the stage is 168px tall. object-fit:contain comes
                     // from .pmarquee__stage img.
                     <Image
-                      src={p.image}
+                      src={src}
                       alt={p.name}
                       width={204}
                       height={168}
                       sizes="(max-width: 860px) 136px, 204px"
                       loading="lazy"
+                      onError={() => markFailed(src)}
                     />
                   ) : (
                     <span className="pmarquee__mono">{initials(p.name)}</span>

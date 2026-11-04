@@ -13,6 +13,7 @@ import '@/styles/prodet/tokens.css';
 import '@/styles/prodet/primitives.css';
 import '@/styles/prodet/kit.css';
 import '@/styles/prodet/kit-pages.css';
+import '@/styles/prodet/mobile.css';
 import '@/styles/prodet/overrides.css';
 
 export function generateStaticParams() {

@@ -16,15 +16,15 @@ export function ProductBreadcrumb({ locale, productName }: ProductBreadcrumbProp
         <li>
           <Link
             href={CATALOGUE_PATH}
-            className="text-[#1F9C49] transition-colors hover:text-[#1B5FA7]"
+            className="inline-flex min-h-11 items-center text-[#1F9C49] transition-colors hover:text-[#1B5FA7] md:min-h-0"
           >
             {rootLabel}
           </Link>
         </li>
-        <li className="text-[#9CA3AF]" aria-hidden>
+        <li className="hidden text-[#9CA3AF] md:block" aria-hidden>
           /
         </li>
-        <li className="text-[#6B7280]" aria-current="page">
+        <li className="hidden text-[#6B7280] md:block" aria-current="page">
           {productName}
         </li>
       </ol>

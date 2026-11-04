@@ -1,18 +1,25 @@
 {
   "hero": {
-    "eyebrow": "Made in Tunisia",
-    "title": "Everything your business uses to stay clean — from a single supplier.",
+    "eyebrow": "Manufacturer and distributor · Tunis",
+    "title": "Professional cleaning products, made in Tunisia.",
     "subtitle": "Detergents, disinfectants and accessories for hotels, restaurants, cleaning companies, wholesalers and institutions. Greater Tunis delivery.",
     "primaryCta": "Request a quote",
     "secondaryCta": "View catalog",
-    "sub": "We manufacture our own detergents and disinfectants at our plant in Tunisia. And we supply everything else: bags, mops, gloves, paper, dispensers. One purchase order, one delivery, one invoice.",
+    "sub": "Our own detergents, plus everything else: bags, gloves, paper. One supplier.",
     "ctaQuote": "Request a quote",
-    "ctaCatalogue": "View the catalogue",
+    "ctaNote": "Answer within 24 business hours",
+    "searchLabel": "Search for a product",
+    "searchPlaceholder": "Search: bleach, bags, gloves…",
+    "metaReferencesValue": "160+",
     "metaReferences": "references",
+    "metaServicesValue": "4",
     "metaServices": "dedicated services",
-    "metaExperience": "years of experience",
+    "metaExperienceValue": "20 yrs",
+    "metaExperience": "of experience",
     "madeBadge": "Made by Prodet",
-    "madeAlt": "Prodet range: Pro Vitre, Profour, Prokill and DeoFresh"
+    "madeAlt": "Prodet range: Pro Vitre, Profour, Prokill and DeoFresh",
+    "railLabel": "Our product ranges",
+    "railAll": "Full catalogue"
   },
   "sectors": {
     "title": "Designed for your trade",
@@ -54,7 +61,9 @@
   "featured": {
     "eyebrow": "Catalogue",
     "title": "Most requested products",
-    "cta": "Full catalogue"
+    "cta": "Full catalogue",
+    "add": "Add",
+    "ctaShort": "See all"
   },
   "cta": {
     "title": "A regular need for your business?",
@@ -66,5 +75,42 @@
     "eyebrow": "References",
     "title": "Trusted by leading businesses",
     "ariaLabel": "They trust us"
+  },
+  "hub": {
+    "catalogueAll": "See all products",
+    "bySector": "By business",
+    "steps": {
+      "title": "Your quote in 3 steps",
+      "pick": {
+        "title": "Pick your products",
+        "body": "From the catalogue or search, tap “Add”."
+      },
+      "send": {
+        "title": "Send your list",
+        "body": "Enter quantities and your contact details."
+      },
+      "receive": {
+        "title": "Get your quote",
+        "body": "Our team answers within 24 business hours."
+      },
+      "cta": "Start my quote"
+    },
+    "account": {
+      "eyebrow": "Client area",
+      "title": "Already a Prodet client?",
+      "perks": {
+        "habituals": "Reorder your usual products",
+        "tracking": "Track your open requests",
+        "documents": "Find your documents online"
+      },
+      "login": "Sign in",
+      "request": "Request access"
+    },
+    "findUs": {
+      "title": "Find us",
+      "mapLabel": "Map: Prodet in L’Aouina, Tunis",
+      "directions": "Directions",
+      "call": "Call"
+    }
   }
 }

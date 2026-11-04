@@ -1,6 +1,6 @@
 'use client';
 
-import { FileText, Menu, UserRound, X } from 'lucide-react';
+import { FileText, Menu, Phone, UserRound, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 import { useParams } from 'next/navigation';
@@ -8,12 +8,15 @@ import { Link, usePathname, useRouter, locales, type Locale } from '@/i18n/routi
 import { Button } from '@/components/ds';
 import { useQuoteSelection } from '@/lib/quote-cart-context';
 import { useQuoteDrawer } from '@/components/site/quote-drawer';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
+import { companyInfo } from '@/data/company';
 import { cn } from '@/lib/utils';
 
 const LANG_LABEL: Record<Locale, string> = { fr: 'FR', en: 'EN' };
 
 export function SiteHeader() {
   const t = useTranslations('common');
+  const th = useTranslations('header');
   const pathname = usePathname();
   const { totalProducts } = useQuoteSelection();
   const { open: openQuote } = useQuoteDrawer();
@@ -91,19 +94,8 @@ export function SiteHeader() {
             </Button>
           </div>
 
-          {/* Mobile: compact quote button + hamburger */}
+          {/* Mobile: hamburger only; catalogue, quote, contact and client area live in the tab bar. */}
           <div className="site-header__mobile">
-            <button
-              type="button"
-              className="site-header__quote-icon"
-              onClick={openQuote}
-              aria-label={t('navigation.quote')}
-            >
-              <FileText size={19} />
-              {totalProducts > 0 ? (
-                <span className="site-header__badge">{totalProducts}</span>
-              ) : null}
-            </button>
             <button
               type="button"
               className="site-header__burger"
@@ -152,6 +144,24 @@ export function SiteHeader() {
                 {totalProducts > 0 ? ` · ${totalProducts}` : ''}
               </span>
             </button>
+          </div>
+          <div className="site-menu__contact">
+            <p>{th('menu.contactTitle')}</p>
+            <div className="site-menu__contact-actions">
+              <a href={companyInfo.phoneHref} className="site-menu__contact-btn">
+                <Phone size={18} aria-hidden />
+                <span>{th('menu.call')}</span>
+              </a>
+              <a
+                href={companyInfo.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-menu__contact-btn site-menu__contact-btn--wa"
+              >
+                <WhatsappIcon size={18} />
+                <span>{th('menu.whatsapp')}</span>
+              </a>
+            </div>
           </div>
           <div className="site-menu__lang">
             <LangSwitch />
