@@ -11,7 +11,7 @@ import { siteGraph } from '@/lib/seo/structured-data';
 
 // Static + ISR: served from cache, regenerated in the background. Catalogue
 // edits in the admin revalidate the 'catalogue' tag, so updates are instant.
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default async function HomeRoute({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

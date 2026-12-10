@@ -20,7 +20,7 @@ import { ProductGrid } from '@/components/catalogue/product-grid';
 import { OpenQuoteButton } from '@/components/site/open-quote-button';
 import type { CatalogueCardProduct } from '@/types/product';
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return familles.flatMap((f) =>

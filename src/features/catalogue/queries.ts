@@ -176,7 +176,7 @@ function isDatabaseUnreachable(error: unknown): boolean {
 const getCachedCatalogueRows = unstable_cache(
   async (): Promise<AdminProductRow[]> => selectRows(),
   ['catalogue-rows'],
-  { revalidate: 300, tags: [CATALOGUE_CACHE_TAG] },
+  { revalidate: 86400, tags: [CATALOGUE_CACHE_TAG] },
 );
 
 export async function getCatalogueCount(): Promise<number> {

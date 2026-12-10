@@ -95,7 +95,7 @@ async function fetchInvoicesFromSwiver(contactSwiverId: string): Promise<Invoice
 const getCachedCustomerInvoices = unstable_cache(
   fetchInvoicesFromSwiver,
   ['portal-spending-invoices'],
-  { revalidate: 20, tags: ['swiver-documents'] },
+  { revalidate: 300, tags: ['swiver-documents'] },
 );
 
 /**
@@ -121,7 +121,7 @@ export const getCachedCustomerOrderTotals = unstable_cache(
     }
   },
   ['portal-order-doc-totals'],
-  { revalidate: 20, tags: ['swiver-documents'] },
+  { revalidate: 300, tags: ['swiver-documents'] },
 );
 
 function currentMonthKey(): string {

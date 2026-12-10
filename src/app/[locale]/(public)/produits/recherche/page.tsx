@@ -12,7 +12,7 @@ import { OpenQuoteButton } from '@/components/site/open-quote-button';
 import { JsonLd } from '@/components/seo/json-ld';
 import { breadcrumbSchema } from '@/lib/seo/structured-data';
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 const QUERY_MAX_LENGTH = 80;
 

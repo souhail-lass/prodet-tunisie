@@ -40,7 +40,7 @@ import { pageAlternates } from '@/lib/seo/alternates';
 
 // Static + ISR per slug: each product page is cached after first render and
 // regenerated in the background; admin edits revalidate the 'catalogue' tag.
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   // Prebuild the visible catalogue slugs (per locale, Next crosses them with

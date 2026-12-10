@@ -94,7 +94,7 @@ const getCachedDocumentList = unstable_cache(
     return fetchDocumentsLive(contactSwiverId, kinds, includeDrafts);
   },
   ['portal-swiver-docs-v2'],
-  { revalidate: 45, tags: ['swiver-documents'] },
+  { revalidate: 300, tags: ['swiver-documents'] },
 );
 
 /**

@@ -30,7 +30,7 @@ import { cn } from '@/lib/utils';
 
 // Browse familles are known at build time — prerender them (ISR via the
 // catalogue cache tag keeps counts fresh after admin edits).
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return familleIds.map((famille) => ({ famille }));

@@ -12,7 +12,7 @@ import { getVisibleCatalogue } from '@/features/catalogue/queries';
 import { resolveZoneProducts } from '@/lib/sector-catalogue';
 import type { Product } from '@/types/product';
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return listSectors().map((sector) => ({ slug: sector.slug }));
