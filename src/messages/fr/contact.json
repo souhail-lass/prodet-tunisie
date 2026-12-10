@@ -75,5 +75,7 @@
     "hours": "Horaires",
     "hoursValue": "Lun – Ven · 8h30 – 17h30 · Sam · 8h30 – 13h00",
     "mapLabel": "l’Aouina, Tunis"
-  }
+  },
+  "errorMessageShort": "Le message doit contenir au moins 10 caractères.",
+  "errorRateLimit": "Trop d’envois récents. Réessayez dans quelques minutes."
 }

@@ -134,7 +134,8 @@ a.site-menu__contact-btn--wa:hover {
 
   /* ---------- bottom tab bar ---------- */
   .site-app {
-    padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
+    /* +22px clears the raised Devis disc that sits above the bar */
+    padding-bottom: calc(var(--dock-h) + 22px + env(safe-area-inset-bottom));
   }
   .mdock {
     display: grid;
@@ -237,12 +238,15 @@ a.site-menu__contact-btn--wa:hover {
     box-shadow: 0 0 0 2px #fff;
   }
 
-  /* The product page brings its own bar; two stacked bars would eat the screen. */
   body:has(.ssheet) .mdock {
     z-index: 86;
   }
+  /* Product page: keep the tab bar; buy bar sits above it. */
   body:has(.pbuy) .mdock {
-    display: none;
+    display: grid;
+  }
+  body:has(.pbuy) .site-app {
+    padding-bottom: calc(var(--dock-h) + 62px + env(safe-area-inset-bottom));
   }
 
   /* ---------- search trigger: looks like a field, opens the catalogue sheet ---------- */
@@ -433,9 +437,9 @@ a.site-menu__contact-btn--wa:hover {
     gap: 10px;
     position: fixed;
     inset-inline: 0;
-    bottom: 0;
-    z-index: 38;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
+    z-index: 39;
+    padding: 10px 16px;
     background: var(--surface-card);
     border-top: 1px solid var(--border-default);
     box-shadow: 0 -8px 24px -16px rgba(6, 53, 97, 0.28);
@@ -474,6 +478,13 @@ a.site-menu__contact-btn--wa:hover {
   .pdp-quote-box {
     display: none;
   }
+  /* Tighter PDP media so the title clears the fold. */
+  .product-hero-media {
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3;
+    max-height: 42svh;
+  }
+
   a.site-menu__link {
     color: var(--text-primary);
   }
@@ -549,7 +560,7 @@ a.site-menu__contact-btn--wa:hover {
   .ssheet__search .pq-search__panel {
     position: fixed;
     top: calc(var(--ssheet-head) + env(safe-area-inset-top));
-    bottom: 0;
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
     inset-inline: 0;
     width: auto;
     border: 0;
@@ -557,7 +568,7 @@ a.site-menu__contact-btn--wa:hover {
     box-shadow: none;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: 12px;
   }
   .ssheet__search .pq-search__list {
     max-height: none;
@@ -808,10 +819,24 @@ a.site-menu__contact-btn--wa:hover {
   .home > .home-band,
   .home > .trust,
   .home > .cta-band,
-  .hero__visual,
   .hero__cta,
+  .home .hero__cta,
   .home .section-lead {
-    display: none;
+    display: none !important;
+  }
+  .hero__visual {
+    display: block;
+    margin-top: 18px;
+  }
+  .hero__shot {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-height: 168px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hero__stats .hero__stat:nth-child(2) {
+    display: none; /* drop the opaque "4 services" on phones */
   }
 
   .hero__inner {
@@ -1305,62 +1330,29 @@ a.site-menu__contact-btn--wa:hover {
   .famille-layout {
     padding-top: 0;
   }
+  /* Chips already list sous-cats — the grid duplicates the choice on phones. */
+  .famille-main__title,
+  .souscat-grid {
+    display: none;
+  }
+  /* All-products / product grids still need a list; show a short tip when only chips exist. */
+  .famille-main:has(.souscat-grid)::before {
+    content: 'Choisissez une sous-catégorie ci-dessus';
+    display: block;
+    margin: 8px 0 16px;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
   .famille-main__title {
     margin-bottom: 12px;
     font-size: 1.125rem;
   }
-  /* Sous-catégories as a list: every one readable on the first screen
-     instead of four photo tiles. */
+  /* Chips own sous-cat navigation on phones — keep the grid for desktop only. */
+  .famille-main__title,
+  .souscat-grid,
   .souscat-grid--product {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--border-default);
-    border-radius: 16px;
-    background: var(--surface-card);
-    overflow: hidden;
-  }
-  .souscat-grid .souscat-card--product,
-  .souscat-grid .souscat-card--product:last-child:nth-child(odd) {
-    grid-column: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    padding: 8px 14px 8px 8px;
-    border-bottom: 1px solid var(--border-default);
-    border-radius: 0;
-  }
-  .souscat-grid .souscat-card--product:last-child {
-    border-bottom: none;
-  }
-  .souscat-grid .souscat-card--product .souscat-card__media,
-  .souscat-grid .souscat-card--product:last-child:nth-child(odd) .souscat-card__media {
-    flex: 0 0 56px;
-    width: 56px;
-    height: 56px;
-    aspect-ratio: auto;
-    border-radius: 10px;
-    box-shadow: none;
-  }
-  .souscat-grid .souscat-card--product .souscat-card__body,
-  .souscat-grid .souscat-card--product:last-child:nth-child(odd) .souscat-card__body {
-    flex: 1;
-    min-width: 0;
-    align-items: flex-start;
-    padding: 0;
-    text-align: start;
-  }
-  .souscat-grid .souscat-card__label {
-    font-size: var(--text-base);
-  }
-  .souscat-grid .souscat-card--product::after {
-    content: '';
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    border-top: 2px solid var(--text-tertiary);
-    border-inline-end: 2px solid var(--text-tertiary);
-    transform: rotate(45deg);
+    display: none !important;
   }
   .chip-rail {
     display: flex;
@@ -1470,6 +1462,11 @@ a.site-menu__contact-btn--wa:hover {
   .qm__close {
     width: 44px;
     height: 44px;
+  }
+  .qm__line-qty .pds-qty__remove,
+  .qm__line-qty button[aria-label*='Retirer'],
+  .qm__line-qty button[aria-label*='Remove'] {
+    display: none;
   }
   .qm__foot {
     padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
@@ -1604,5 +1601,60 @@ a.site-menu__contact-btn--wa:hover {
   }
   .mdock .mdock__item {
     transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .devenir-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .devenir-layout__form {
+    order: -1;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.qm__contact-hint {
+  margin: 0 0 -4px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 860px) {
+  .about__hero-cta {
+    display: block;
+    margin-top: 20px;
+  }
+  .about__hero-cta .pds-btn {
+    width: 100%;
+  }
+  .about__body-cta {
+    display: none;
+  }
+  .about__lead {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .about__body p {
+    font-size: var(--text-sm);
+  }
+}
+@media (min-width: 861px) {
+  .about__hero-cta {
+    display: none;
   }
 }

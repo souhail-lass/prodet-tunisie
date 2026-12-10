@@ -1,8 +1,14 @@
 'use client';
 
 import { AlertCircle, Check, MailCheck, Send } from 'lucide-react';
-import type { FormEvent, ReactNode } from 'react';
-import { useMemo, useState } from 'react';
+import {
+  cloneElement,
+  isValidElement,
+  type FormEvent,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -172,12 +178,12 @@ export function AccessRequestForm() {
             placeholder="Ex : 1234567/A/M/000"
           />
         </FormField>
-        <FormField label="Secteur d'activité" required>
+        <FormField label="Secteur d'activité" required inputId="access-sector">
           <Select
             value={formState.sectorId}
             onValueChange={(value) => updateField('sectorId', value)}
           >
-            <SelectTrigger>
+            <SelectTrigger id="access-sector" aria-required>
               <SelectValue placeholder="Choisir un secteur" />
             </SelectTrigger>
             <SelectContent>
@@ -262,19 +268,36 @@ function FormField({
   required,
   className,
   children,
+  inputId,
 }: {
   label: string;
   required?: boolean;
   className?: string;
   children: ReactNode;
+  /** When the control cannot receive a cloned id (e.g. Radix Select). */
+  inputId?: string;
 }) {
+  const generatedId = useId();
+  const id = inputId ?? generatedId;
+  const control =
+    !inputId && isValidElement(children)
+      ? cloneElement(
+          children as ReactElement<{ id?: string; required?: boolean }>,
+          {
+            id,
+            required: required || undefined,
+            'aria-required': required || undefined,
+          } as never,
+        )
+      : children;
+
   return (
     <div className={cn('space-y-2', className)}>
-      <Label>
+      <Label htmlFor={id}>
         {label}
         {required ? <span className="text-destructive"> *</span> : null}
       </Label>
-      {children}
+      {control}
     </div>
   );
 }

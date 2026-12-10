@@ -3,8 +3,8 @@
  * the upload UI hint, and any future webhook share the exact same rules.
  */
 
-/** 25 MB hard cap. Anything larger should travel via direct email anyway. */
-export const MAX_DOCUMENT_BYTES = 25 * 1024 * 1024;
+/** Leave room for multipart metadata under the production function request limit. */
+export const MAX_DOCUMENT_BYTES = 4 * 1024 * 1024;
 
 /**
  * MIME allow-list. We deliberately do not allow executables, archives, or

@@ -734,7 +734,7 @@
   height: 42px;
   padding: 0 13px;
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: max(16px, var(--text-base));
   color: var(--text-primary);
   background: var(--surface-card);
   border: 1px solid var(--border-default);
@@ -780,7 +780,7 @@
   height: 42px;
   padding: 0 38px 0 13px;
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: max(16px, var(--text-base));
   color: var(--text-primary);
   background: var(--surface-card);
   border: 1px solid var(--border-default);
@@ -826,7 +826,7 @@
   min-height: 96px;
   padding: 11px 13px;
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: max(16px, var(--text-base));
   line-height: var(--leading-normal);
   color: var(--text-primary);
   background: var(--surface-card);

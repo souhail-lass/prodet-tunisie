@@ -35,7 +35,7 @@ export type PortalProductRef = {
   tagline: string;
   image?: string;
   format: string;
-  made: boolean;
+  made?: boolean;
   /** e.g. "Commandé 4×" — reorder hint. */
   last?: string;
   /** Swiver linkage for order push. */

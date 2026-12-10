@@ -30,7 +30,7 @@ export function ProductHeroV2({ product, locale, useCaseLabel }: ProductHeroV2Pr
   return (
     <section className="grid gap-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
       <div>
-        <div className="shadow-card relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border)] bg-white sm:min-h-[420px] md:min-h-[560px] lg:min-h-[600px]">
+        <div className="product-hero-media shadow-card relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border)] bg-white sm:min-h-[420px] md:min-h-[560px] lg:min-h-[600px]">
           {activeImage ? (
             <Image
               src={activeImage.src}
@@ -94,23 +94,29 @@ export function ProductHeroV2({ product, locale, useCaseLabel }: ProductHeroV2Pr
         <ProductBreadcrumb locale={locale} productName={product.name} />
 
         <div className="mt-2 md:mt-9">
-          <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] md:text-[34px]">
+          <h1 className="text-[clamp(1.35rem,1.1rem+1.2vw,2.125rem)] leading-tight font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] normal-case">
             {product.name}
           </h1>
-          <p className="mt-2 leading-5 font-medium text-[var(--color-text-tertiary)] text-[var(--type-small)]">
+          <p className="text-muted-foreground mt-2 text-sm leading-5 font-medium md:text-[15px]">
             {product.tagline}
           </p>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
+          {product.formats.slice(0, 3).map((format) => (
+            <span
+              key={format.label}
+              className="bg-prodet-blue-tint text-prodet-blue inline-flex items-center rounded-full px-3 py-1.5 text-sm font-semibold"
+            >
+              {format.label}
+            </span>
+          ))}
           {product.category === 'manufactured' ? null : (
-            <span className="font-semibold text-[var(--color-text-secondary)] text-[var(--type-small)]">
+            <span className="text-sm font-semibold text-[var(--color-text-secondary)]">
               {isEnglish ? 'Selected commercial product.' : 'Article commercialisé.'}
             </span>
           )}
-          <span className="text-prodet-green font-semibold text-[var(--type-small)]">
-            {useCaseLabel}
-          </span>
+          <span className="text-prodet-green text-sm font-semibold">{useCaseLabel}</span>
         </div>
 
         <div className="mt-5 space-y-4 text-[13px] leading-[1.55] text-[var(--color-text-secondary)]">

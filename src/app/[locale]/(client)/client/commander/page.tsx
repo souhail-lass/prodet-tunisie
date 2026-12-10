@@ -163,8 +163,13 @@ async function CommanderLoaded({
     };
   });
 
+  const selection = new URLSearchParams();
+  if (from) selection.set('from', from);
+  if (add) selection.set('add', add);
+  if (devis) selection.set('devis', devis);
   return (
     <ReorderBuilder
+      selectionQuery={selection.toString()}
       catalogue={catalogue}
       frequent={frequent}
       initialQty={initialQty}

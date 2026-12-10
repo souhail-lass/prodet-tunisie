@@ -21,8 +21,10 @@ import { listSectors } from '@/data/queries';
 import { localizeSectors } from '@/data/i18n/content';
 import { submitPublicDevisRequest } from '@/features/quote/actions';
 import { useQuoteSelection } from '@/lib/quote-cart-context';
-import { Link, type Locale } from '@/i18n/routing';
+import { type Locale } from '@/i18n/routing';
 import { HoneypotField } from '@/components/site/honeypot-field';
+import { companyInfo } from '@/data/company';
+import { lockBodyScroll, requestBrowseCatalogue, unlockBodyScroll } from '@/lib/overlay';
 import type { CatalogueCardProduct } from '@/types/product';
 
 type QuoteDrawerContextValue = {
@@ -54,8 +56,16 @@ export function QuoteDrawerProvider({
   products?: CatalogueCardProduct[];
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const { totalProducts } = useQuoteSelection();
 
-  const open = useCallback(() => setIsOpen(true), []);
+  const open = useCallback(() => {
+    // Empty cart: send them to browse instead of a dead-end empty drawer.
+    if (totalProducts === 0) {
+      requestBrowseCatalogue();
+      return;
+    }
+    setIsOpen(true);
+  }, [totalProducts]);
   const close = useCallback(() => setIsOpen(false), []);
   const value = useMemo<QuoteDrawerContextValue>(
     () => ({ open, close, isOpen, products }),
@@ -135,18 +145,22 @@ function QuoteDrawer({
     }
   }, [open]);
 
-  // Lock body scroll + close on Escape while the drawer is open.
   useEffect(() => {
     if (!open) return undefined;
-    const original = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockBodyScroll();
+    window.history.pushState({ 'prodet-quote': true }, '');
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose();
     }
+    function onPopState() {
+      onClose();
+    }
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('popstate', onPopState);
     return () => {
-      document.body.style.overflow = original;
+      unlockBodyScroll();
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('popstate', onPopState);
     };
   }, [open, onClose]);
 
@@ -154,6 +168,10 @@ function QuoteDrawer({
 
   function submit() {
     setFormError(null);
+    if (!form.email.trim() && !form.phone.trim()) {
+      setFormError(t('contactRequired'));
+      return;
+    }
     startTransition(async () => {
       const result = await submitPublicDevisRequest({
         company: form.company,
@@ -173,19 +191,32 @@ function QuoteDrawer({
 
       if (result.ok) {
         setReference(result.referenceCode ?? null);
+        clearSelection();
       } else {
         setFormError(result.formError ?? t('formError'));
       }
     });
   }
 
+  const whatsappFollowUp = reference
+    ? `${companyInfo.whatsappHref}?text=${encodeURIComponent(
+        t('whatsappFollowUp', { ref: reference }),
+      )}`
+    : companyInfo.whatsappHref;
+
   return (
     <div className="qm" onClick={onClose}>
-      <div className="qm__panel" onClick={(event) => event.stopPropagation()}>
+      <div
+        className="qm__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qm-title"
+        onClick={(event) => event.stopPropagation()}
+      >
         <header className="qm__head">
           <div>
             <span className="eyebrow">{t('eyebrow')}</span>
-            <h2 className="qm__title">
+            <h2 id="qm-title" className="qm__title">
               {reference
                 ? t('sentTitle')
                 : step === 'list'
@@ -208,6 +239,14 @@ function QuoteDrawer({
                 <Check size={26} />
               </span>
               <p>{t('successBody', { ref: reference ?? '' })}</p>
+              <a
+                href={whatsappFollowUp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pds-btn pds-btn--primary pds-btn--md"
+              >
+                {t('whatsappCta')}
+              </a>
               <Button variant="outline" onClick={onClose}>
                 {t('close')}
               </Button>
@@ -228,13 +267,16 @@ function QuoteDrawer({
                   </span>
                   <p>{t('empty')}</p>
                   {products.length > 0 ? <p className="qm__empty-hint">{t('emptyHint')}</p> : null}
-                  <Link
-                    href="/produits/produits-nettoyage"
-                    className="pds-btn pds-btn--outline pds-btn--md"
-                    onClick={onClose}
+                  <button
+                    type="button"
+                    className="pds-btn pds-btn--primary pds-btn--md"
+                    onClick={() => {
+                      onClose();
+                      requestBrowseCatalogue();
+                    }}
                   >
                     {t('browseCatalogue')}
-                  </Link>
+                  </button>
                 </div>
               ) : (
                 <>
@@ -319,24 +361,24 @@ function QuoteDrawer({
                 value={form.company}
                 onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
               />
-              <Input
-                label={t('fields.email')}
-                type="email"
-                placeholder={t('placeholders.email')}
-                required
-                autoComplete="email"
-                inputMode="email"
-                value={form.email}
-                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-              />
+              <p className="qm__contact-hint">{t('contactHint')}</p>
               <Input
                 label={t('fields.phone')}
                 type="tel"
                 autoComplete="tel"
                 inputMode="tel"
-                placeholder="71 000 000"
+                placeholder={t('placeholders.phone')}
                 value={form.phone}
                 onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+              />
+              <Input
+                label={t('fields.email')}
+                type="email"
+                placeholder={t('placeholders.email')}
+                autoComplete="email"
+                inputMode="email"
+                value={form.email}
+                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
               />
               <Select
                 label={t('fields.sector')}
@@ -347,7 +389,7 @@ function QuoteDrawer({
               />
             </div>
             {formError ? (
-              <p className="qm__reassure" style={{ color: 'var(--color-danger)' }}>
+              <p className="qm__reassure" role="alert" style={{ color: 'var(--color-danger)' }}>
                 {formError}
               </p>
             ) : (

@@ -211,7 +211,7 @@ async function PublicOfferDetailPage({
             manufactured: offer.sectionKind !== 'commercialized',
           })}
         />
-        <nav className="text-[var(--color-text-tertiary)] text-[var(--type-small)]">
+        <nav className="text-sm text-[var(--color-text-tertiary)]">
           <Link
             href={CATALOGUE_PATH}
             className="hover:text-prodet-blue text-[var(--color-text-secondary)]"
@@ -243,7 +243,7 @@ async function PublicOfferDetailPage({
               {offer.variants.map((variant, index) => (
                 <span
                   key={`${offer.id}-format-${index}`}
-                  className="rounded-full border border-[var(--color-border)] bg-white px-3 py-2 font-medium text-[var(--color-text-primary)] text-[var(--type-xs)]"
+                  className="rounded-full border border-[var(--color-border)] bg-white px-3 py-2 text-xs font-medium text-[var(--color-text-primary)]"
                 >
                   {variant.unit ?? 'Format pro'}
                 </span>
@@ -272,21 +272,19 @@ async function PublicOfferDetailPage({
 
             <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
               <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-sunken)] p-5">
-                <p className="font-semibold tracking-[0.08em] text-[var(--color-text-tertiary)] text-[var(--type-2xs)] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.08em] text-[var(--color-text-tertiary)] uppercase">
                   Description
                 </p>
-                <p className="mt-3 leading-7 text-[var(--color-text-secondary)] text-[var(--type-small)]">
+                <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
                   {legacyProduct?.howToUse ?? offer.usageSummary}
                 </p>
               </div>
 
               <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-sunken)] p-5">
-                <p className="font-semibold tracking-[0.08em] text-[var(--color-text-tertiary)] text-[var(--type-2xs)] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.08em] text-[var(--color-text-tertiary)] uppercase">
                   Dosage
                 </p>
-                <p className="mt-3 leading-7 text-[var(--color-text-primary)] text-[var(--type-small)]">
-                  {dosage}
-                </p>
+                <p className="mt-3 text-sm leading-7 text-[var(--color-text-primary)]">{dosage}</p>
               </div>
             </div>
 
@@ -302,10 +300,10 @@ async function PublicOfferDetailPage({
                     <ShieldCheck className="h-5 w-5" aria-hidden />
                   </span>
                   <span>
-                    <span className="block font-semibold tracking-[0.08em] text-[var(--color-text-tertiary)] text-[var(--type-2xs)] uppercase">
+                    <span className="block text-[11px] font-semibold tracking-[0.08em] text-[var(--color-text-tertiary)] uppercase">
                       Document disponible
                     </span>
-                    <span className="mt-1 block font-medium text-[var(--color-text-primary)] text-[var(--type-small)]">
+                    <span className="mt-1 block text-sm font-medium text-[var(--color-text-primary)]">
                       {homologationDocument.label}
                     </span>
                   </span>
@@ -313,14 +311,14 @@ async function PublicOfferDetailPage({
               ) : null}
 
               {legacyProduct?.biodegradability ? (
-                <span className="bg-prodet-green-tint text-prodet-green inline-flex items-center rounded-full px-3 py-2 font-semibold text-[var(--type-xs)]">
+                <span className="bg-prodet-green-tint text-prodet-green inline-flex items-center rounded-full px-3 py-2 text-xs font-semibold">
                   Biodégradabilité {legacyProduct.biodegradability}
                 </span>
               ) : null}
               {(legacyProduct?.certifications ?? []).map((label) => (
                 <span
                   key={label}
-                  className="bg-prodet-green-tint text-prodet-green inline-flex items-center rounded-full px-3 py-2 font-semibold text-[var(--type-xs)]"
+                  className="bg-prodet-green-tint text-prodet-green inline-flex items-center rounded-full px-3 py-2 text-xs font-semibold"
                 >
                   {label}
                 </span>

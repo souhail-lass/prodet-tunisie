@@ -68,6 +68,8 @@ export function ContactPage() {
         website: form.website,
       });
       if (result.ok) setSent(true);
+      else if (result.formError) setError(result.formError);
+      else if (result.fieldErrors?.message?.length) setError(t('errorMessageShort'));
       else setError(t('error'));
     });
   }
@@ -190,7 +192,7 @@ export function ContactPage() {
                 </div>
               </div>
               {error ? (
-                <p className="pds-field__error" style={{ marginTop: '12px' }}>
+                <p className="pds-field__error" role="alert" style={{ marginTop: '12px' }}>
                   {error}
                 </p>
               ) : null}

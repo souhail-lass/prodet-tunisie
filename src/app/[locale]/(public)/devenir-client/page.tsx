@@ -47,23 +47,24 @@ export default async function DevenirClientPage({
           Retour espace client
         </Link>
 
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-12">
-          {/* LEFT — the procedure. Sticky on desktop so it stays in view while
-              the form (right) scrolls. Vertical timeline = the enhanced schema. */}
-          <aside className="lg:sticky lg:top-24">
+        <div className="devenir-layout mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-12">
+          {/* Phones: form first. Desktop: procedure sticky on the left. */}
+          <aside className="devenir-layout__aside lg:sticky lg:top-24">
             <p className="eyebrow-label">{t('controlled.title')}</p>
             <h1 className="font-display text-prodet-text mt-2 text-[28px] leading-tight font-bold">
               {t('title')}
             </h1>
             <p className="text-muted-foreground mt-2.5 text-sm leading-6">{t('controlled.body')}</p>
+            <p className="devenir-layout__phone-note text-muted-foreground mt-3 text-sm leading-6 lg:hidden">
+              {t('controlled.phoneNote')}
+            </p>
 
-            <ol className="relative mt-8 space-y-6">
+            <ol className="devenir-layout__steps relative mt-8 hidden space-y-6 lg:block">
               {STEPS.map((step, index) => {
                 const Icon = step.icon;
                 const isLast = index === STEPS.length - 1;
                 return (
                   <li key={step.key} className="relative flex gap-4">
-                    {/* Connector rail between nodes */}
                     {!isLast ? (
                       <span
                         className="bg-border absolute top-[44px] left-[21px] h-[calc(100%+4px)] w-px"
@@ -90,8 +91,9 @@ export default async function DevenirClientPage({
             </ol>
           </aside>
 
-          {/* RIGHT — the form (infos professionnelles). */}
-          <AccessRequestForm />
+          <div className="devenir-layout__form">
+            <AccessRequestForm />
+          </div>
         </div>
       </section>
     </div>

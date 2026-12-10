@@ -41,6 +41,12 @@ import {
 } from '@/data/familles';
 import { companyInfo } from '@/data/company';
 import { useQuoteSelection } from '@/lib/quote-cart-context';
+import {
+  BROWSE_CATALOGUE_EVENT,
+  lockBodyScroll,
+  requestBrowseCatalogue,
+  unlockBodyScroll,
+} from '@/lib/overlay';
 import { cn } from '@/lib/utils';
 
 type Sheet = 'catalogue' | 'contact' | null;
@@ -71,7 +77,7 @@ const ACCOUNT_PATHS = [
  * Phone navigation. A five-tab bar puts every visitor goal one tap away from
  * any page: home, the catalogue (browse and search in one sheet), the quote,
  * contact (call, WhatsApp, email, directions) and the client area. Hidden
- * above 860px by CSS; the product page swaps the bar for its own buy bar.
+ * above 860px by CSS; the product buy bar stacks above this dock.
  */
 export function MobileNavProvider({ children }: { children: ReactNode }) {
   const [sheet, setSheet] = useState<Sheet>(null);
@@ -104,16 +110,30 @@ export function MobileNavProvider({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
+    function onBrowse() {
+      openCatalogue({ focus: true });
+    }
+    window.addEventListener(BROWSE_CATALOGUE_EVENT, onBrowse);
+    return () => window.removeEventListener(BROWSE_CATALOGUE_EVENT, onBrowse);
+  }, [openCatalogue]);
+
+  useEffect(() => {
     if (!sheet) return undefined;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockBodyScroll();
+    const marker = `prodet-sheet-${sheet}`;
+    window.history.pushState({ [marker]: true }, '');
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') setSheet(null);
     }
+    function onPopState() {
+      setSheet(null);
+    }
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('popstate', onPopState);
     return () => {
-      document.body.style.overflow = prev;
+      unlockBodyScroll();
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('popstate', onPopState);
     };
   }, [sheet]);
 
@@ -159,7 +179,12 @@ function MobileTabBar({
 
   return (
     <nav className="mdock" aria-label={t('label')}>
-      <Link href="/" className={cn('mdock__item', isHome && 'is-active')} onClick={onClose}>
+      <Link
+        href="/"
+        className={cn('mdock__item', isHome && 'is-active')}
+        aria-current={isHome ? 'page' : undefined}
+        onClick={onClose}
+      >
         <Home size={21} aria-hidden />
         <span>{t('home')}</span>
       </Link>
@@ -169,6 +194,7 @@ function MobileTabBar({
         onClick={() => (sheet === 'catalogue' ? onClose() : openCatalogue())}
         aria-haspopup="dialog"
         aria-expanded={sheet === 'catalogue'}
+        aria-current={isCatalogue ? 'page' : undefined}
       >
         <LayoutGrid size={21} aria-hidden />
         <span>{t('catalogue')}</span>
@@ -178,7 +204,8 @@ function MobileTabBar({
         className="mdock__item mdock__item--quote"
         onClick={() => {
           onClose();
-          openQuote();
+          if (totalProducts === 0) requestBrowseCatalogue();
+          else openQuote();
         }}
         aria-label={totalProducts > 0 ? t('quoteCount', { count: totalProducts }) : t('quote')}
       >
@@ -190,13 +217,15 @@ function MobileTabBar({
             </span>
           ) : null}
         </span>
-        <span>{t('quote')}</span>
+        <span aria-hidden>{t('quote')}</span>
       </button>
       <button
         type="button"
         className={cn('mdock__item', isContact && 'is-active')}
-        onClick={() => openContact()}
+        onClick={() => (sheet === 'contact' ? onClose() : openContact())}
         aria-haspopup="dialog"
+        aria-expanded={sheet === 'contact'}
+        aria-current={isContact ? 'page' : undefined}
       >
         <Phone size={21} aria-hidden />
         <span>{t('contact')}</span>
@@ -204,11 +233,17 @@ function MobileTabBar({
       <Link
         href="/espace-client"
         className={cn('mdock__item', isAccount && 'is-active')}
+        aria-current={isAccount ? 'page' : undefined}
+        aria-label={t('account')}
         onClick={onClose}
       >
         <UserRound size={21} aria-hidden />
-        <span className="mdock__label--long">{t('account')}</span>
-        <span className="mdock__label--short">{t('accountShort')}</span>
+        <span className="mdock__label--long" aria-hidden>
+          {t('account')}
+        </span>
+        <span className="mdock__label--short" aria-hidden>
+          {t('accountShort')}
+        </span>
       </Link>
     </nav>
   );

@@ -15,6 +15,7 @@ import { account as mockAccount } from '@/features/client-portal/mock/portal-moc
 import { resolveCurrentPortalSwiverIdentity } from '@/features/client-portal/swiver-identity';
 import { isLocale } from '@/i18n/routing';
 import '@/styles/prodet/portal.css';
+import '@/styles/prodet/client-workspace.css';
 
 export const dynamic = 'force-dynamic';
 

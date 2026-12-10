@@ -1,7 +1,7 @@
 {
   "nav": {
     "tag": "Espace client",
-    "dashboard": "Tableau de bord",
+    "dashboard": "Vue d’ensemble",
     "orders": "Commandes",
     "reorder": "Commander",
     "quotes": "Mes devis",
@@ -10,10 +10,12 @@
     "help": "Aide & conseil",
     "search": "Rechercher un produit…",
     "support": "Support",
-    "deliveries": "Livraisons"
+    "deliveries": "Livraisons",
+    "documents": "Documents",
+    "account": "Mon compte"
   },
   "titles": {
-    "dashboard": "Tableau de bord",
+    "dashboard": "Vue d’ensemble",
     "dashboardSub": "Vue d’ensemble de votre compte Prodet.",
     "orders": "Commandes",
     "ordersSub": "Historique et suivi de vos commandes.",
@@ -158,7 +160,8 @@
     "cartEmptyHint": "Ajoutez des produits depuis le catalogue.",
     "catalogueTitle": "Catalogue",
     "more": "{count} autres produits — affinez avec la recherche",
-    "reviewNote": "Votre demande est revue par l’équipe Prodet avant confirmation."
+    "reviewNote": "Votre demande est revue par l’équipe Prodet avant confirmation.",
+    "noReusableItems": "Aucune référence de {order} ne correspond au catalogue actuel."
   },
   "quotes": {
     "reorder": "Recommander",
@@ -195,11 +198,18 @@
     "documentsSub": "Attestations, fiches techniques et homologations.",
     "download": "Télécharger",
     "sessionTitle": "Session",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "email": "E-mail de connexion",
+    "preview": "Connectez-vous avec votre compte client pour consulter vos coordonnées.",
+    "roles": {
+      "owner": "Responsable du compte",
+      "purchaser": "Achats",
+      "viewer": "Consultation"
+    }
   },
   "swiver": {
     "title": "Compte Swiver",
-    "linked": "Lié à Swiver",
+    "linked": "Compte vérifié",
     "notLinked": "Non lié",
     "demoNote": "Aperçu — données de démonstration",
     "ref": "Référence client",
@@ -209,12 +219,13 @@
   },
   "navShort": {
     "dashboard": "Accueil",
-    "orders": "Commandes",
-    "reorder": "Commander",
+    "orders": "Suivi",
+    "reorder": "Catalogue",
     "invoices": "Factures",
     "support": "Support",
     "quotes": "Devis",
-    "deliveries": "Livraison"
+    "deliveries": "Livraison",
+    "more": "Plus"
   },
   "spending": {
     "greeting": "Bonjour",
@@ -294,9 +305,9 @@
   },
   "documents": {
     "eyebrow": "Documents partagés",
-    "lead": "Bons de commande, factures, exports ERP. Partagés en lecture seule avec Prodet.",
-    "disabledTitle": "Module documents non encore activé",
-    "disabledBody": "Le stockage Supabase n'est pas encore provisionné côté Prodet. Le module sera activé sous peu.",
+    "lead": "Téléchargez les attestations de Prodet et retrouvez les fichiers partagés avec votre équipe.",
+    "disabledTitle": "Fichiers partagés indisponibles",
+    "disabledBody": "Réessayez dans un instant ou contactez Prodet si vous avez besoin d’un document.",
     "emptyList": "Aucun document partagé pour le moment.",
     "emptyTitle": "Aucun document pour le moment",
     "emptyBody": "Téléversez un premier document pour le partager avec Prodet.",
@@ -304,7 +315,13 @@
     "actionFailed": "Action impossible. Réessayez.",
     "privacyNote": "Les documents sont stockés de façon privée. Seuls Prodet et vous y avez accès, via un lien temporaire signé à chaque téléchargement.",
     "count": "{n, plural, one {# document disponible} other {# documents disponibles}}.",
-    "notFound": "Document introuvable."
+    "notFound": "Document introuvable.",
+    "title": "Mes documents",
+    "companyFiles": "Attestations et homologation",
+    "signInBody": "Connectez-vous pour consulter ou déposer les fichiers de votre entreprise.",
+    "signIn": "Se connecter",
+    "download": "Télécharger",
+    "downloadFailed": "Téléchargement indisponible. Réessayez."
   },
   "upload": {
     "title": "Téléverser un document",
@@ -351,5 +368,39 @@
     "messagePlaceholder": "Écrivez votre message…",
     "closedNote": "Ce ticket est clôturé. Répondez pour le rouvrir.",
     "sendFailed": "L'envoi a échoué (ou fichier trop volumineux, max 25 Mo). Réessayez."
+  },
+  "workspace": {
+    "workspace": "Approvisionnement",
+    "management": "Gestion du compte",
+    "home": "Accueil Prodet",
+    "logout": "Déconnexion",
+    "cart": "Commande en cours",
+    "cartLabel": "Commande en cours, {count, plural, one {# référence} other {# références}}",
+    "accountLabel": "Mon compte, {name}",
+    "close": "Fermer"
+  },
+  "overview": {
+    "catalogue": "Catalogue Prodet",
+    "restock": "Votre prochain réassort",
+    "restockBody": "Retrouvez vos références et préparez votre commande.",
+    "documents": "Vos documents",
+    "usual": "Vos produits habituels",
+    "askTeam": "Contacter l’équipe Prodet",
+    "searchTitle": "Trouver un produit",
+    "searchBody": "Recherchez une référence dans le catalogue professionnel.",
+    "searchHint": "Nom ou référence",
+    "emptyOrders": "Aucune commande pour le moment",
+    "emptyBody": "Vos commandes et leur statut apparaîtront ici.",
+    "ordersUnavailable": "Historique temporairement indisponible",
+    "unknownStatus": "Statut indisponible",
+    "repeat": "Recommander {ref}",
+    "items": "{count, plural, one {# référence} other {# références}}",
+    "addProduct": "Ajouter {name}",
+    "findProduct": "Rechercher {name}",
+    "inDraft": "{name} · quantité en cours : {count}",
+    "loading": "Chargement du compte…",
+    "activity": "Suivi des commandes",
+    "activityTotal": "Au total",
+    "activityWindow": "{count, plural, one {Votre dernière commande} other {Vos # dernières commandes}}"
   }
 }

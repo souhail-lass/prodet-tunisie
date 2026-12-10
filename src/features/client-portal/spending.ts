@@ -171,7 +171,7 @@ const EMPTY: SpendingSummary = {
 export async function getMySpending(): Promise<SpendingSummary> {
   try {
     const identity = await resolveCurrentPortalSwiverIdentity();
-    if (!identity.customer) return EMPTY;
+    if (!identity.customer || identity.demoFallback) return EMPTY;
 
     const all = await getCachedCustomerInvoices(identity.customer.swiverId);
     const invoices = all.filter((i) => i.status !== 'cancelled' && i.status !== 'draft');

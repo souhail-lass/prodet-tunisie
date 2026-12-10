@@ -81,7 +81,11 @@ export function DocumentUploadForm({
     }
 
     startTransition(async () => {
-      const result = await uploadCustomerDocumentAction(formData);
+      const result = await uploadCustomerDocumentAction(formData).catch(() => null);
+      if (!result) {
+        setError(t('errors.generic'));
+        return;
+      }
       if (!result.ok) {
         setError(t(errorKeyFor(result.error), { max: formatBytes(MAX_DOCUMENT_BYTES) }));
         return;

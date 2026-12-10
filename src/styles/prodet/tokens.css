@@ -108,7 +108,7 @@
   /* --- Text --- */
   --text-primary: #1a1a18; /* headings, body */
   --text-secondary: #6b6b67; /* supporting copy, taglines */
-  --text-tertiary: #a8a7a3; /* meta, counts, captions */
+  --text-tertiary: #6f6e6a; /* meta, counts, captions — AA on white */
   --text-on-dark: #ffffff; /* text on navy/blue */
   --text-on-dark-soft: #b9cbdd; /* secondary text on navy */
   --text-link: #095296;
@@ -221,7 +221,7 @@
   --shadow-card: 0 2px 8px rgba(6, 53, 97, 0.06);
   --shadow-card-hover: 0 6px 20px rgba(9, 82, 150, 0.12);
   --shadow-panel: 0 8px 32px rgba(6, 53, 97, 0.1);
-  --shadow-focus: 0 0 0 3px rgba(9, 82, 150, 0.18);
+  --shadow-focus: 0 0 0 2px #fff, 0 0 0 4px #095296;
 
   /* Section vertical rhythm — fluid. Creates focal contrast between rows:
      tight = utility strips, base = standard, loose = the hero moment. */

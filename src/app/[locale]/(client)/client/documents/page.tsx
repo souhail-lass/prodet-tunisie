@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { FolderArchive, ShieldAlert } from 'lucide-react';
+import { Download, FolderArchive, ShieldAlert } from 'lucide-react';
 import { EmptyState } from '@/components/portal/empty-state';
 import { PageHeader } from '@/components/portal/page-header';
 import { Panel } from '@/components/portal/panel';
-import { requireClientPortalAccess } from '@/features/client-portal/auth';
+import { redirect } from 'next/navigation';
+import { companyInfo } from '@/data/company';
+import {
+  ClientAuthUnavailableError,
+  ForbiddenClientError,
+  UnauthenticatedClientError,
+  requireClientPortalAccess,
+} from '@/features/client-portal/auth';
 import {
   DOCUMENT_KIND_LABELS,
   type DocumentKind,
@@ -42,34 +49,72 @@ export default async function ClientDocumentsPage({
   const t = await getTranslations({ locale, namespace: 'portal' });
   await connection();
 
-  const access = await requireClientPortalAccess();
+  const access = await requireClientPortalAccess().catch((error: unknown) => {
+    const preview = process.env.NODE_ENV !== 'production' && process.env.PORTAL_DEMO_MODE === '1';
+    if (
+      preview &&
+      (error instanceof ClientAuthUnavailableError ||
+        error instanceof UnauthenticatedClientError ||
+        error instanceof ForbiddenClientError)
+    )
+      return null;
+    if (error instanceof UnauthenticatedClientError)
+      redirect(`/${locale}/connexion-client?next=/${locale}/client/documents`);
+    throw error;
+  });
   const search = searchParams ? await searchParams : {};
   const statusHint = firstParam(search.status);
-
-  // Probe Storage availability up-front so we can render a clear, actionable
-  // empty state when the bucket is missing rather than failing in the action.
-  let storageReady = true;
-  try {
-    await assertCustomerDocumentsBucketReady();
-  } catch {
-    storageReady = false;
-  }
-
-  const documents = storageReady ? await listCustomerDocuments(access.customer.id) : [];
+  const documents = access
+    ? await assertCustomerDocumentsBucketReady()
+        .then(() => listCustomerDocuments(access.customer.id))
+        .catch((error: unknown) => {
+          console.error(
+            '[portal/documents] Shared files unavailable',
+            error instanceof Error ? error.name : 'UnknownError',
+          );
+          return null;
+        })
+    : null;
 
   return (
     <div className="flex flex-col gap-6 lg:gap-8">
-      <PageHeader eyebrow="Documents" title="Mes documents" description={t('documents.lead')} />
+      <PageHeader title={t('documents.title')} description={t('documents.lead')} />
 
       {statusHint ? <StatusBanner hint={statusHint} /> : null}
 
-      {!storageReady ? (
+      <Panel title={t('documents.companyFiles')} padding="flush">
+        <ul className="divide-border divide-y">
+          {companyInfo.documents.map((file) => (
+            <li key={file.id}>
+              <a
+                className="flex min-h-12 items-center gap-3 px-5 py-3 text-sm font-medium text-[var(--workspace-blue)] hover:underline md:px-6"
+                href={file.href}
+                download
+              >
+                <Download size={16} aria-hidden />
+                {file.label}
+                <span className="ms-auto text-xs text-[var(--workspace-muted)]">PDF</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
+      {documents === null ? (
         <Panel padding="normal">
           <EmptyState
             inline
             icon={<ShieldAlert className="h-4 w-4" aria-hidden />}
-            title={t('documents.disabledTitle')}
-            description={t('documents.disabledBody')}
+            title={t(access ? 'documents.disabledTitle' : 'documents.eyebrow')}
+            description={t(access ? 'documents.disabledBody' : 'documents.signInBody')}
+            action={
+              access
+                ? { label: t('overview.askTeam'), href: '/client/support' }
+                : {
+                    label: t('documents.signIn'),
+                    href: `/connexion-client?next=/${locale}/client/documents`,
+                  }
+            }
           />
         </Panel>
       ) : (
@@ -130,7 +175,9 @@ export default async function ClientDocumentsPage({
         </>
       )}
 
-      <p className="text-muted-foreground text-[12px] leading-5">{t('documents.privacyNote')}</p>
+      {access && (
+        <p className="text-muted-foreground text-[12px] leading-5">{t('documents.privacyNote')}</p>
+      )}
     </div>
   );
 }

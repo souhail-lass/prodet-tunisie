@@ -64,6 +64,27 @@ export function setPortalCart(next: PortalCart): void {
   emit();
 }
 
+/** Add a selection to the current draft, retaining quantities already chosen by the buyer. */
+export function addToPortalCart(products: PortalProductRef[], quantities: Record<string, number>) {
+  ensureHydrated();
+  const qty = { ...state.qty };
+  const extra = new Map(state.extra.map((product) => [product.slug, product]));
+  const added: string[] = [];
+  for (const product of products) {
+    const units = quantities[product.slug];
+    if (units == null || !Number.isFinite(units) || units <= 0) continue;
+    qty[product.slug] = (qty[product.slug] ?? 0) + units;
+    extra.set(product.slug, product);
+    added.push(product.slug);
+  }
+  if (added.length)
+    setPortalCart({
+      qty,
+      extra: [...extra.values()],
+      picked: [...new Set([...added, ...state.picked])],
+    });
+}
+
 export function clearPortalCart(): void {
   setPortalCart({ qty: {}, extra: [], picked: [] });
 }

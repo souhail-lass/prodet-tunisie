@@ -7,6 +7,7 @@ import { ConfirmDialog } from '@/components/ds';
 import { Link, useRouter } from '@/i18n/routing';
 import { cancelOrderAction } from './actions';
 
+import { orderStatuses } from '@/features/client-portal/order-status';
 import { cn } from '@/lib/utils';
 export type MyOrderRow = {
   id: string;
@@ -20,14 +21,6 @@ export type MyOrderRow = {
   totalLabel: string | null;
   /** 'swiver' rows are created in Swiver → read-only (no detail page/cancel). */
   origin: 'portal' | 'swiver';
-};
-
-const STATUS: Record<string, { key: string; tone: string }> = {
-  parsing: { key: 'parsing', tone: 'neutral' },
-  review: { key: 'review', tone: 'blue' },
-  approved: { key: 'confirmed', tone: 'green' },
-  exported: { key: 'closed', tone: 'green' },
-  rejected: { key: 'cancelled', tone: 'neutral' },
 };
 
 const TABS = [
@@ -125,7 +118,7 @@ export function MyOrdersClient({ orders }: { orders: MyOrderRow[] }) {
           </div>
           {filtered.map((o) => {
             const status = effectiveStatus(o);
-            const s = STATUS[status];
+            const s = orderStatuses[status];
             const isCanceled = status === 'rejected';
             const transmitted = o.swiverPushed && !isCanceled;
             const fromSwiver = o.origin === 'swiver';

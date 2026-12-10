@@ -92,7 +92,7 @@ export function QuoteQuantityControl({
           }
         }}
         aria-label={`Quantité de ${product.name}`}
-        className="border-prodet-blue h-11 min-w-0 flex-1 border-x-0 border-y bg-white px-2 text-center font-semibold text-[var(--type-small)] outline-none md:h-8"
+        className="border-prodet-blue h-11 min-w-0 flex-1 border-x-0 border-y bg-white px-2 text-center text-sm font-semibold outline-none md:h-8"
       />
       <button
         type="button"

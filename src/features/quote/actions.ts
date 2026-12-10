@@ -166,14 +166,12 @@ export async function submitPublicDevisRequest(
   after(() => pushPublicDevisToSwiver(referenceCode, parsed.data, emailPayload.subject));
 
   if (!delivery.ok) {
-    return {
-      ok: false,
+    // The devis is already mirrored to Swiver via `after()`. Returning ok keeps
+    // the buyer from retrying (and creating a second draft). Never leak env hints.
+    console.error('[public-devis:email-failed]', {
       referenceCode,
-      formError:
-        delivery.error === 'missing-provider'
-          ? "L'envoi automatique n'est pas encore configuré. Ajoutez RESEND_API_KEY côté serveur."
-          : "Impossible d'envoyer la demande maintenant. Réessayez ou contactez Prodet directement.",
-    };
+      error: delivery.error,
+    });
   }
 
   return { ok: true, referenceCode };

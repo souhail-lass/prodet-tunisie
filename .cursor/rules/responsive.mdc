@@ -1,0 +1,14 @@
+---
+description: Responsive and mobile-first rules for all UI work
+alwaysApply: true
+---
+- Mobile-first. Base CSS = 360px. Enhance with min-width queries only.
+- Test widths: 320, 360, 390, 430, 768, 1024, 1440. Never judge from one device.
+- No fixed px widths on containers. Use max-width, grid/flex, clamp().
+- Fluid type: h1 clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem). Body and inputs min 16px.
+- Tap targets >= 44x44px.
+- Use dvh/svh, never 100vh. Respect env(safe-area-inset-*).
+- Images: set aspect-ratio, object-fit, srcset. No layout shift.
+- No horizontal scroll at any width. Zero console errors, zero failed requests.
+- Mobile above the fold: 1 headline (max 3 lines), 1 sentence, 1 primary CTA, the product visible.
+- After every UI change: run `node scripts/responsive-check.mjs http://localhost:3000/fr`, VIEW the screenshots in /shots (360 + 430 fold), fix what you see, re-run. Don't say "done" before that.

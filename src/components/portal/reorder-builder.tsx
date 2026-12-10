@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -19,7 +19,7 @@ import { Link } from '@/i18n/routing';
 import { submitPortalQuoteAction } from '@/features/client-portal/quote-actions';
 import { REORDER_BUCKETS, type ReorderBucketId } from '@/features/client-portal/reorder-buckets';
 import type { PortalProductRef } from '@/features/client-portal/mock/portal-mock';
-import { clearPortalCart, setPortalCart, usePortalCart, type PortalCart } from '@/lib/portal-cart';
+import { addToPortalCart, clearPortalCart, setPortalCart, usePortalCart } from '@/lib/portal-cart';
 import { cn } from '@/lib/utils';
 
 /** Cap the grid so a large catalogue never floods the DOM — search narrows it. */
@@ -34,6 +34,7 @@ export function ReorderBuilder({
   initialQty,
   initialExtra,
   noticeFrom,
+  selectionQuery,
   initialQuery,
   habitualsPending = false,
 }: {
@@ -42,28 +43,29 @@ export function ReorderBuilder({
   initialQty: Record<string, number>;
   initialExtra: PortalProductRef[];
   noticeFrom?: string;
+  selectionQuery?: string;
   initialQuery?: string;
   /** True while Mes habituels is still streaming from Swiver. */
   habitualsPending?: boolean;
 }) {
   const t = useTranslations('portal');
 
-  // La corbeille survit à la navigation (localStorage) : sortir vers Factures
-  // puis revenir ne doit plus vider la sélection. Les props initiales ne
-  // servent qu'au tout premier passage, panier vide.
-  const storedCart = usePortalCart();
-  const hasStoredCart =
-    storedCart.picked.length > 0 || Object.values(storedCart.qty).some((n) => n > 0);
-  const qty = hasStoredCart ? storedCart.qty : initialQty;
-  const extra = hasStoredCart ? storedCart.extra : initialExtra;
-  const picked = hasStoredCart
-    ? storedCart.picked
-    : Object.keys(initialQty).filter((slug) => (initialQty[slug] ?? 0) > 0);
-
-  const writeCart = (next: Partial<PortalCart>) => setPortalCart({ qty, extra, picked, ...next });
+  const { qty, extra, picked } = usePortalCart();
+  useEffect(() => {
+    if (!selectionQuery || !initialExtra.length) return;
+    const url = new URL(window.location.href);
+    const expected = new URLSearchParams(selectionQuery);
+    for (const [key, value] of expected) {
+      if (url.searchParams.get(key) !== value) return;
+    }
+    // Consume explicit reorder links once. Refreshing must preserve subsequent quantity edits.
+    for (const key of expected.keys()) url.searchParams.delete(key);
+    window.history.replaceState(window.history.state, '', url);
+    addToPortalCart(initialExtra, initialQty);
+  }, [initialQty, initialExtra, selectionQuery]);
   const [query, setQuery] = useState(initialQuery ?? '');
-  // Always start on Mes habituels — empty state nudges the usage buckets.
-  const [filter, setFilter] = useState<string>(FREQUENT);
+  const [selectedFilter, setFilter] = useState<string | null>(null);
+  const filter = selectedFilter ?? (frequent.length || habitualsPending ? FREQUENT : ALL);
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const [pushed, setPushed] = useState(false);
@@ -225,11 +227,7 @@ export function ReorderBuilder({
           {t('reorder.selectionTitle')}
         </h2>
         {lines.length ? (
-          <button
-            type="button"
-            className="ghost-link"
-            onClick={() => writeCart({ qty: {}, picked: [] })}
-          >
+          <button type="button" className="ghost-link" onClick={clearPortalCart}>
             {t('reorder.clearAll')}
           </button>
         ) : null}
@@ -318,7 +316,11 @@ export function ReorderBuilder({
       {noticeFrom ? (
         <div className="desk__notice">
           <Repeat size={18} />
-          <span>{t('reorder.notice', { order: noticeFrom })}</span>
+          <span>
+            {t(initialExtra.length ? 'reorder.notice' : 'reorder.noReusableItems', {
+              order: noticeFrom,
+            })}
+          </span>
         </div>
       ) : null}
 

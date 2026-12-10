@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNull, notLike, sql } from 'drizzle-orm';
 import { getSwiverAdapter, type SwiverDocumentSummary } from '@/integrations/swiver';
 import { requireClientPortalAccess } from './auth';
 import { getCachedCustomerOrderTotals } from './spending';
@@ -31,11 +31,12 @@ function swiverOrderStatus(s: SwiverDocumentSummary['status']): string {
  * orders; with `includeSwiverSaleOrders` it ALSO merges sale orders (bons de
  * commande) created directly in Swiver — fetched via the short-lived document
  * cache (same as Devis/Factures) and de-duplicated against portal orders
- * already pushed to Swiver. The dashboard leaves it off (fast, totals-only);
- * the Commandes page turns it on (complete list).
+ * already pushed to Swiver. The overview excludes quote requests before the
+ * limit so frequent quote activity cannot displace recent orders.
  */
 export async function listMyOrders(opts?: {
   includeSwiverSaleOrders?: boolean;
+  excludeQuoteRequests?: boolean;
 }): Promise<PortalOrderRow[]> {
   const access = await requireClientPortalAccess();
   const { db, schema } = await import('@/db/client');
@@ -54,6 +55,12 @@ export async function listMyOrders(opts?: {
       and(
         eq(schema.orderDraft.customerId, access.customer.id),
         eq(schema.orderDraft.source, 'portal'),
+        opts?.excludeQuoteRequests
+          ? and(
+              sql`${schema.orderDraft.rawInbound}->>'kind' IS DISTINCT FROM 'portal_devis'`,
+              notLike(schema.orderDraft.referenceCode, 'DEV-%'),
+            )
+          : undefined,
         isNull(schema.orderDraft.deletedAt),
       ),
     )

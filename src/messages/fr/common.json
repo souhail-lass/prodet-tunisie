@@ -120,7 +120,8 @@
     },
     "controlled": {
       "title": "Accès contrôlé",
-      "body": "Réservé aux professionnels. Prodet vérifie chaque demande avant d'ouvrir l'accès."
+      "body": "Réservé aux professionnels. Prodet vérifie chaque demande avant d'ouvrir l'accès.",
+      "phoneNote": "Remplissez le formulaire — on vérifie et on vous rappelle sous 24h ouvrées."
     },
     "step": "Étape {n}"
   },

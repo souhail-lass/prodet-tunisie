@@ -846,7 +846,7 @@
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
 }
 .desk-cart__head {
   display: flex;
@@ -1460,8 +1460,7 @@
   inset-inline: 0;
   bottom: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: saturate(140%) blur(10px);
+  background: var(--surface-card);
   border-top: 1px solid var(--border-default);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -1473,10 +1472,15 @@
   justify-content: center;
   gap: 3px;
   height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
   font-size: var(--text-2xs);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
   text-decoration: none;
+  cursor: pointer;
   transition: color var(--dur-base) var(--ease-out);
 }
 .portal-bottomnav__item:hover {
@@ -1511,6 +1515,15 @@
   }
 }
 @media (max-width: 860px) {
+  /* Keep the order-builder search under the sticky topbar. */
+  .desk__toolbar {
+    top: 72px; /* desk__toolbar phone offset */
+  }
+  .desk__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .portal__rail {
     display: none;
   }
@@ -2486,14 +2499,13 @@ a.fin-hero__link:focus-visible {
   .otable-search input {
     width: 96px;
   }
-  /* 6 bottom-nav items need tighter labels */
   .portal-bottomnav__item {
-    font-size: 10px;
-    gap: 2px;
+    font-size: 11px;
+    gap: 3px;
   }
   .portal-bottomnav__item svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2814,7 +2826,7 @@ a.fin-hero__link:focus-visible {
   border-radius: 22px;
   padding: 11px 16px;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: max(16px, var(--text-base));
   line-height: 1.4;
   outline: none;
   background: var(--surface-card);
@@ -3072,4 +3084,62 @@ a.fin-hero__link:focus-visible {
     width: 40px;
     justify-content: center;
   }
+}
+
+/* ---------- portal "Plus" sheet (phone) ---------- */
+.portal-plus {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+.portal-plus__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(8, 35, 63, 0.42);
+}
+.portal-plus__panel {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  background: var(--surface-card);
+  box-shadow: 0 -12px 40px -20px rgba(6, 53, 97, 0.35);
+}
+.portal-plus__grip {
+  width: 40px;
+  height: 4px;
+  margin: 2px auto 14px;
+  border-radius: 99px;
+  background: var(--border-strong);
+}
+.portal-plus__title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: var(--fw-semibold);
+}
+.portal-plus__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.portal-plus__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: var(--fw-medium);
+}
+.portal-plus__row:hover,
+.portal-plus__row.is-active {
+  background: var(--prodet-blue-tint);
+  color: var(--prodet-blue);
 }

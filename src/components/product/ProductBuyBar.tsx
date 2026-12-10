@@ -9,9 +9,8 @@ import type { Product } from '@/data/types';
 import { toQuoteSelectionProduct, useQuoteSelection } from '@/lib/quote-cart-context';
 
 /**
- * Phone-only sticky action bar on the product page. Replaces the site dock
- * there (CSS hides `.mdock` while this bar is on the page), so the one action
- * that matters stays under the thumb however far the visitor scrolls.
+ * Phone-only sticky action bar on the product page. Sits above the site tab
+ * bar so Accueil / Catalogue / Devis stay reachable while buying.
  */
 export function ProductBuyBar({ product }: { product: Product }) {
   const t = useTranslations('catalogue.detail.buyBar');

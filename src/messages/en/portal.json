@@ -1,7 +1,7 @@
 {
   "nav": {
     "tag": "Client portal",
-    "dashboard": "Dashboard",
+    "dashboard": "Overview",
     "orders": "Orders",
     "reorder": "Order",
     "quotes": "My quotes",
@@ -10,10 +10,12 @@
     "help": "Help & advice",
     "search": "Search for a product…",
     "support": "Support",
-    "deliveries": "Deliveries"
+    "deliveries": "Deliveries",
+    "documents": "Documents",
+    "account": "My account"
   },
   "titles": {
-    "dashboard": "Dashboard",
+    "dashboard": "Overview",
     "dashboardSub": "An overview of your Prodet account.",
     "orders": "Orders",
     "ordersSub": "History and tracking of your orders.",
@@ -158,7 +160,8 @@
     "cartEmptyHint": "Add products from the catalogue.",
     "catalogueTitle": "Catalogue",
     "more": "{count} more products — refine with search",
-    "reviewNote": "Your request is reviewed by the Prodet team before confirmation."
+    "reviewNote": "Your request is reviewed by the Prodet team before confirmation.",
+    "noReusableItems": "No items from {order} match the current catalogue."
   },
   "quotes": {
     "reorder": "Reorder",
@@ -195,11 +198,18 @@
     "documentsSub": "Certificates, technical sheets and approvals.",
     "download": "Download",
     "sessionTitle": "Session",
-    "logout": "Log out"
+    "logout": "Log out",
+    "email": "Sign-in email",
+    "preview": "Sign in with your client account to view your contact details.",
+    "roles": {
+      "owner": "Account owner",
+      "purchaser": "Purchasing",
+      "viewer": "View only"
+    }
   },
   "swiver": {
     "title": "Swiver account",
-    "linked": "Linked to Swiver",
+    "linked": "Verified account",
     "notLinked": "Not linked",
     "demoNote": "Preview — demo data",
     "ref": "Customer reference",
@@ -210,11 +220,12 @@
   "navShort": {
     "dashboard": "Home",
     "orders": "Orders",
-    "reorder": "Order",
+    "reorder": "Catalogue",
     "invoices": "Invoices",
     "support": "Support",
     "quotes": "Quotes",
-    "deliveries": "Delivery"
+    "deliveries": "Delivery",
+    "more": "More"
   },
   "spending": {
     "greeting": "Hello",
@@ -294,9 +305,9 @@
   },
   "documents": {
     "eyebrow": "Shared documents",
-    "lead": "Purchase orders, invoices, ERP exports. Shared read-only with Prodet.",
-    "disabledTitle": "Documents module not enabled yet",
-    "disabledBody": "Supabase storage is not provisioned on the Prodet side yet. The module will be enabled shortly.",
+    "lead": "Download Prodet certificates and find files shared with your team.",
+    "disabledTitle": "Shared files unavailable",
+    "disabledBody": "Try again shortly or contact Prodet if you need a document.",
     "emptyList": "No shared documents yet.",
     "emptyTitle": "No documents yet",
     "emptyBody": "Upload a first document to share it with Prodet.",
@@ -304,7 +315,13 @@
     "actionFailed": "Action failed. Please try again.",
     "privacyNote": "Documents are stored privately. Only you and Prodet can access them, through a temporary signed link generated per download.",
     "count": "{n, plural, one {# document available} other {# documents available}}.",
-    "notFound": "Document not found."
+    "notFound": "Document not found.",
+    "title": "My documents",
+    "companyFiles": "Certificates and approval",
+    "signInBody": "Sign in to view or upload your company’s files.",
+    "signIn": "Sign in",
+    "download": "Download",
+    "downloadFailed": "Download unavailable. Please try again."
   },
   "upload": {
     "title": "Upload a document",
@@ -351,5 +368,39 @@
     "messagePlaceholder": "Write your message…",
     "closedNote": "This ticket is closed. Reply to reopen it.",
     "sendFailed": "Sending failed (or the file is too large, 25 MB max). Please try again."
+  },
+  "workspace": {
+    "workspace": "Procurement",
+    "management": "Account management",
+    "home": "Prodet home",
+    "logout": "Sign out",
+    "cart": "Order draft",
+    "cartLabel": "Order draft, {count, plural, one {# item} other {# items}}",
+    "accountLabel": "My account, {name}",
+    "close": "Close"
+  },
+  "overview": {
+    "catalogue": "Prodet catalogue",
+    "restock": "Your next restock",
+    "restockBody": "Find your products and prepare your next order.",
+    "documents": "Your documents",
+    "usual": "Your usual products",
+    "askTeam": "Contact the Prodet team",
+    "searchTitle": "Find a product",
+    "searchBody": "Look up a product in the professional catalogue.",
+    "searchHint": "Name or reference",
+    "emptyOrders": "No orders yet",
+    "emptyBody": "Your orders and their status will appear here.",
+    "ordersUnavailable": "Order history is temporarily unavailable",
+    "unknownStatus": "Status unavailable",
+    "repeat": "Reorder {ref}",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "addProduct": "Add {name}",
+    "findProduct": "Search for {name}",
+    "inDraft": "{name} · quantity in draft: {count}",
+    "loading": "Loading account…",
+    "activity": "Order activity",
+    "activityTotal": "Total",
+    "activityWindow": "{count, plural, one {Your latest order} other {Your # latest orders}}"
   }
 }

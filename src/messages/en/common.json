@@ -120,7 +120,8 @@
     },
     "controlled": {
       "title": "Controlled access",
-      "body": "For businesses only. Prodet reviews every request before opening access."
+      "body": "For businesses only. Prodet reviews every request before opening access.",
+      "phoneNote": "Fill in the form — we review it and call you back within one business day."
     },
     "step": "Step {n}"
   },
